@@ -6,10 +6,13 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from src.config import METADATA_PATH, MODEL_INPUT_FEATURES, MODEL_PATH, PROCESSED_DATA_PATH, RAW_DATA_PATH, TARGET
+from src.advisory import recommend_crops
+from src.config import CROP_CATALOG_PATH, INDIA_STATES_PATH, METADATA_PATH, MODEL_INPUT_FEATURES, MODEL_PATH, PROCESSED_DATA_PATH, RAW_DATA_PATH, SOIL_CATALOG_PATH, TARGET
 from src.data_pipeline import clean_crop_data
 from src.features import AgriculturalFeatureEngineer
 from src.rotation import recommend_rotation
+from src.weather_service import reference_weather, weather_label, weather_risks
+from src.india_reference import STATE_PROFILES
 
 
 def test_cleaning_produces_complete_model_frame():
@@ -48,3 +51,26 @@ def test_metrics_and_rotation_outputs():
     recommendations = recommend_rotation("Rice", "Rabi", "Alluvial")
     assert len(recommendations) == 3
     assert recommendations["rotation_score"].between(0, 100).all()
+
+
+def test_nationwide_reference_and_model_coverage():
+    states = pd.read_csv(INDIA_STATES_PATH)
+    crops = pd.read_csv(CROP_CATALOG_PATH)
+    soils = pd.read_csv(SOIL_CATALOG_PATH)
+    data = pd.read_csv(PROCESSED_DATA_PATH)
+    assert states["state"].nunique() == 36
+    assert set(states["state"]) == set(data["state"])
+    assert crops["crop"].nunique() >= 40
+    assert data["crop"].nunique() >= 40
+    assert soils["soil_type"].nunique() >= 10
+
+
+def test_seasonal_and_weather_advisory_are_explainable():
+    suggestions = recommend_crops("Bihar", "Kharif", "Alluvial", "Medium", 27, 1100, top_n=8)
+    assert len(suggestions) == 8
+    assert suggestions["suitability_score"].between(0, 100).all()
+    assert suggestions["why"].str.len().min() > 5
+    baseline = reference_weather(STATE_PROFILES["Bihar"])
+    assert baseline["current"]["temperature_2m"] > 0
+    assert weather_label(61)[0] == "Light rain"
+    assert len(weather_risks(baseline["current"])) >= 1

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import streamlit as st
 
 from src.config import ROOT_DIR
@@ -12,34 +10,53 @@ def inject_styles() -> None:
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
-def topbar() -> None:
+def topbar(metadata: dict[str, object] | None = None) -> None:
+    model = str(metadata.get("best_model", "ML pipeline")) if metadata else "ML pipeline"
     st.markdown(
-        """
+        f"""
         <div class="topbar">
-          <div><span class="status-dot"></span><span class="topbar-name">Aamir Husain Azad</span></div>
-          <div class="topbar-meta">AI/ML Major Project&nbsp;&nbsp;·&nbsp;&nbsp;Agriculture Intelligence</div>
+          <div><span class="status-dot"></span><span class="topbar-name">Aamir Husain Azad</span><span class="topbar-role">AI/ML Engineer</span></div>
+          <div class="topbar-intelligence"><span>🇮🇳 36 regions</span><span>🌾 45 crops</span><span>🌦 Live weather</span><span>🧠 {model}</span></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
+    st.markdown('<div class="quick-nav-label">QUICK INTELLIGENCE</div>', unsafe_allow_html=True)
+    columns = st.columns(5)
+    actions = [
+        ("⌂ Overview", "Overview"),
+        ("◉ India Atlas", "India Crop Atlas"),
+        ("☁ Weather", "Weather Intelligence"),
+        ("✦ Seasonal Advisor", "Seasonal Advisor"),
+        ("◎ Project Hub", "Project Hub"),
+    ]
+    for column, (label, page) in zip(columns, actions):
+        if column.button(label, key=f"quick_{page}", use_container_width=True):
+            st.session_state["active_page"] = page
 
 
 def hero() -> None:
+    image_path = ROOT_DIR / "assets" / "images" / "india-agriculture-hero.png"
     chips = "".join(
         f'<span class="chip">{item}</span>'
-        for item in ["Python", "Pandas", "Scikit-learn", "Ensemble ML", "Plotly", "Streamlit", "Decision Support"]
+        for item in ["All India", "45 crops", "11 soil types", "Live weather", "Ensemble ML", "Seasonal AI", "Streamlit"]
     )
-    st.markdown(
-        f"""
-        <section class="hero">
-          <div class="hero-kicker">Major project · Completed · Advanced ML</div>
-          <h1>Agricultural Production & Crop Yield Prediction System</h1>
-          <p>An end-to-end machine-learning case study that turns climate, soil, crop, farm, and historical production data into explainable yield estimates, model evidence, and planning insights.</p>
-          <div class="chip-row">{chips}</div>
-        </section>
-        """,
-        unsafe_allow_html=True,
-    )
+    left, right = st.columns([1.05, .95], gap="large")
+    with left:
+        st.markdown(
+            f"""
+            <div class="hero-copy">
+              <div class="hero-kicker">Advanced major project · Nationwide agriculture intelligence</div>
+              <h1>India Crop Yield & Seasonal Intelligence System</h1>
+              <p>One end-to-end AI/ML workspace for yield prediction, all-state crop exploration, weather-aware field signals, soil guidance, seasonal crop ranking, model evidence, and transparent decision support.</p>
+              <div class="chip-row">{chips}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with right:
+        if image_path.exists():
+            st.image(str(image_path), use_container_width=True)
 
 
 def section(kicker: str, title: str, copy: str = "") -> None:
@@ -71,5 +88,6 @@ def footer() -> None:
 
 def sidebar_brand() -> None:
     st.sidebar.image(str(ROOT_DIR / "assets" / "leaf-mark.svg"), width=64)
-    st.sidebar.markdown("### Crop Intelligence")
-    st.sidebar.caption("Yield prediction · evaluation · rotation planning")
+    st.sidebar.markdown("### Bharat Crop Intelligence")
+    st.sidebar.caption("Yield · weather · soil · season · nationwide insights")
+    st.sidebar.markdown('<div class="sidebar-coverage"><b>INDIA COVERAGE</b><span>28 states · 8 UTs</span><span>45 crop profiles</span><span>11 soil systems</span></div>', unsafe_allow_html=True)

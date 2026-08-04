@@ -1,22 +1,24 @@
-# Agricultural Production & Crop Yield Prediction System
+# India Crop Yield & Seasonal Intelligence System
 
 > Advanced AI/ML major project by **Aamir Husain Azad**  
 > B.Tech CSE (Artificial Intelligence & Machine Learning), University of Engineering and Management, Jaipur  
 > Status: **Completed academic project**
 
-An end-to-end machine-learning and Streamlit decision-support system that estimates crop yield from climate, soil, crop, farm, geography, and historical production inputs. The project includes reproducible data generation, data-quality engineering, exploratory analysis, leakage-safe feature engineering, multi-model regression comparison, evaluation diagnostics, interactive prediction, scenario analysis, batch scoring, and crop-rotation assistance.
+An end-to-end machine-learning and Streamlit decision-support system covering all **28 Indian states and 8 union territories**, **45 crop profiles**, **11 soil systems**, and **five season types**. It combines reproducible national synthetic data, quality engineering, exploratory analysis, leakage-safe feature engineering, regression-model comparison, evaluation diagnostics, optional live weather, seasonal crop/soil ranking, interactive prediction, batch scoring, scenario analysis, and crop-rotation assistance.
 
 ## Dashboard modules
 
-1. **Executive Overview** — problem, solution, model workflow, live KPIs, and feature groups.
-2. **Data Explorer** — filters, records, summary statistics, data dictionary, and CSV export.
-3. **EDA & Insights** — crop, season, climate, soil, year, and correlation visualizations.
-4. **Transformation Lab** — raw-versus-clean data quality, validation actions, and engineered features.
-5. **Model Performance** — MAE, RMSE, R², MAPE, model comparison, generalization gap, residuals, actual-versus-predicted plots, and permutation importance.
-6. **Yield Predictor** — single-farm prediction, approximate error band, estimated production, and what-if scenarios.
-7. **Batch Prediction** — template download, CSV upload, validation, scoring, and prediction export.
-8. **Rotation Planner** — transparent soil- and season-assisted rotation recommendations.
-9. **Project Documentation** — case study, architecture, technology, run instructions, and author profile.
+1. **Executive Overview** — nationwide KPIs, project workflow, intelligence suite, model evidence, and seasonal crop gallery.
+2. **India Crop Atlas** — all-state/UT map, agro-climate zones, representative crops, soils, rainfall, temperature, and modelled yield.
+3. **Weather Intelligence** — offline climate baseline, optional current conditions, seven-day forecast, WMO weather labels, field-risk alerts, and weather-aware crop shortlist.
+4. **Seasonal Advisor** — transparent crop ranking by state, season, soil, water, temperature, and rainfall with downloadable results.
+5. **Data Explorer** — filters, records, summary statistics, data dictionary, and CSV export.
+6. **EDA & Insights** — crop, season, climate, soil, year, and correlation visualizations.
+7. **Transformation Lab** — raw-versus-clean data quality, validation actions, and engineered features.
+8. **Model Performance** — MAE, RMSE, R², MAPE, generalization gap, residuals, actual-versus-predicted plots, and permutation importance.
+9. **Yield Predictor** — single-farm prediction, approximate error band, estimated production, what-if scenarios, and batch scoring.
+10. **Rotation Planner** — transparent soil- and season-assisted rotation recommendations.
+11. **Project Hub** — designed case study, architecture, technology, run/deploy instructions, and author profile.
 
 ## Problem and solution
 
@@ -44,6 +46,15 @@ Raw records
 | History | state, year, previous production |
 
 The target is `yield_tonnes_per_hectare`.
+
+## Nationwide reference coverage
+
+- 28 states and 8 union territories;
+- representative capital coordinates, agro-climate zones, districts, soils, crops, annual rainfall, and mean temperature;
+- 45 cereals, millets, pulses, oilseeds, cash crops, fibre crops, plantation crops, spices, vegetables, fruit, nuts, and tubers;
+- 11 soil systems: Alluvial, Black, Red, Laterite, Sandy, Loamy, Clay, Mountain, Desert, Saline, and Peaty;
+- Kharif, Rabi, Zaid, Whole Year, and Perennial crop profiles;
+- optional Open-Meteo current weather and seven-day forecast with no embedded private API key.
 
 ## Data engineering
 
@@ -113,9 +124,17 @@ crop-yield-prediction-system/
 ├── app.py
 ├── assets/
 │   ├── leaf-mark.svg
-│   └── styles.css
+│   ├── styles.css
+│   └── images/
+│       ├── india-agriculture-hero.png
+│       ├── kharif-season.png
+│       ├── rabi-season.png
+│       └── zaid-horticulture.png
 ├── dashboard_pages/
 │   ├── overview.py
+│   ├── india_atlas.py
+│   ├── weather_intelligence.py
+│   ├── seasonal_advisor.py
 │   ├── data_explorer.py
 │   ├── eda.py
 │   ├── transformation.py
@@ -126,7 +145,11 @@ crop-yield-prediction-system/
 ├── data/
 │   ├── raw/crop_yield_raw.csv
 │   ├── processed/crop_yield_processed.csv
-│   └── reference/crop_rotation_guide.csv
+│   └── reference/
+│       ├── crop_rotation_guide.csv
+│       ├── india_states_and_uts.csv
+│       ├── india_crop_catalog.csv
+│       └── india_soil_guide.csv
 ├── models/
 │   ├── best_model.joblib
 │   ├── metadata.json
@@ -144,8 +167,11 @@ crop-yield-prediction-system/
 │   └── verify_project.py
 ├── src/
 │   ├── config.py
+│   ├── india_reference.py
 │   ├── data_generation.py
 │   ├── data_pipeline.py
+│   ├── advisory.py
+│   ├── weather_service.py
 │   ├── features.py
 │   ├── modeling.py
 │   ├── predict.py
@@ -270,7 +296,7 @@ Open `http://localhost:8501`.
 
 ## Technology stack
 
-Python, NumPy, Pandas, scikit-learn, joblib, Plotly, Matplotlib, Seaborn, Streamlit, pytest, Docker, Render, GitHub Actions, with optional TensorFlow, Keras, XGBoost, SHAP, and JupyterLab.
+Python, NumPy, Pandas, scikit-learn, joblib, Plotly, Matplotlib, Seaborn, Streamlit, Open-Meteo, pytest, Docker, Render, GitHub Actions, with optional TensorFlow, Keras, XGBoost, SHAP, and JupyterLab.
 
 ## Responsible-use note
 

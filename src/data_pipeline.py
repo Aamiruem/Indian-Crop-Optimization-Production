@@ -19,7 +19,7 @@ VALID_RANGES = {
     "previous_production_tonnes": (0, 50_000_000),
     "fertilizer_kg_ha": (0, 1_000),
     "pesticide_kg_ha": (0, 50),
-    TARGET: (0.05, 250),
+    TARGET: (0.0001, 250),
 }
 
 

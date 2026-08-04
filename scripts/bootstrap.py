@@ -18,7 +18,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate data and train all project artifacts.")
     parser.add_argument("--force", action="store_true", help="Regenerate data and retrain even when artifacts exist.")
     parser.add_argument("--fast", action="store_true", help="Use fewer trees for a quick smoke run.")
-    parser.add_argument("--rows", type=int, default=6_400, help="Number of clean base rows before quality issues are injected.")
+    parser.add_argument("--rows", type=int, default=12_000, help="Number of clean base rows before quality issues are injected.")
     args = parser.parse_args()
 
     if args.force or not RAW_DATA_PATH.exists():

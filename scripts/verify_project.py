@@ -13,7 +13,9 @@ sys.path.insert(0, str(ROOT))
 
 from src.config import (  # noqa: E402
     COMPARISON_PATH,
+    CROP_CATALOG_PATH,
     IMPORTANCE_PATH,
+    INDIA_STATES_PATH,
     METADATA_PATH,
     MODEL_INPUT_FEATURES,
     MODEL_PATH,
@@ -21,6 +23,7 @@ from src.config import (  # noqa: E402
     PROCESSED_DATA_PATH,
     RAW_DATA_PATH,
     ROTATION_GUIDE_PATH,
+    SOIL_CATALOG_PATH,
 )
 
 
@@ -29,6 +32,9 @@ def main() -> None:
         RAW_DATA_PATH,
         PROCESSED_DATA_PATH,
         ROTATION_GUIDE_PATH,
+        INDIA_STATES_PATH,
+        CROP_CATALOG_PATH,
+        SOIL_CATALOG_PATH,
         MODEL_PATH,
         METADATA_PATH,
         COMPARISON_PATH,
@@ -41,6 +47,8 @@ def main() -> None:
 
     data = pd.read_csv(PROCESSED_DATA_PATH)
     metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+    states = pd.read_csv(INDIA_STATES_PATH)
+    crops = pd.read_csv(CROP_CATALOG_PATH)
     model = joblib.load(MODEL_PATH)
     predictions = model.predict(data[MODEL_INPUT_FEATURES].head(12))
 
@@ -52,6 +60,10 @@ def main() -> None:
         "predictions_non_negative": bool((predictions >= 0).all()),
         "metric_r2_valid": -1 <= float(metadata["metrics"]["R2"]) <= 1,
         "metric_rmse_positive": float(metadata["metrics"]["RMSE"]) > 0,
+        "india_regions_complete": states["state"].nunique() == 36,
+        "state_data_coverage_complete": data["state"].nunique() == 36,
+        "crop_catalog_broad": crops["crop"].nunique() >= 40,
+        "crop_model_coverage_broad": data["crop"].nunique() >= 40,
     }
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}  {name}")

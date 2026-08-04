@@ -2,13 +2,15 @@
 
 ## Summary
 
-This model estimates crop yield in tonnes per hectare from structured agricultural inputs. It is part of Aamir Husain Azad's completed academic major project.
+This model estimates crop yield in tonnes per hectare from structured agricultural inputs spanning all 28 Indian states and 8 union territories, 45 crop profiles, 11 soil systems, and five season types. It is part of Aamir Husain Azad's completed academic major project.
 
 ## Intended use
 
 - academic demonstration of an end-to-end regression workflow;
 - comparative model evaluation;
 - scenario exploration in a Streamlit interface;
+- national crop/soil exploration and transparent seasonal recommendations;
+- optional weather-context viewing and threshold-based field-risk signals;
 - portfolio and interview explanation.
 
 It is not validated for real agricultural, lending, insurance, procurement, or policy decisions.
@@ -32,6 +34,8 @@ The project stores MAE, RMSE, R², MAPE, training R², generalization gap, resid
 ## Limitations
 
 - Bundled data is synthetic.
+- State, crop, soil, and climate reference entries are representative academic profiles rather than official statistics.
+- Optional Open-Meteo weather is forecast context and is not a field-station measurement.
 - Spatial and temporal drift is not fully represented.
 - Extreme weather, disease, pests, remote sensing, farm practices, and cultivar detail are incomplete.
 - The displayed error band is approximate and not a calibrated prediction interval.

@@ -1,0 +1,12 @@
+soil_type,texture,strength,focus
+Alluvial,Silt to loam,Fertile and versatile,"Rice, wheat, sugarcane, vegetables"
+Black,Clay-rich,High moisture retention,"Cotton, soybean, sorghum, pulses"
+Red,Sandy to loamy,Well drained,"Millets, groundnut, pulses, horticulture"
+Laterite,Porous and acidic,Suited to high-rainfall crops with management,"Tea, coffee, rubber, cashew"
+Sandy,Coarse and free draining,Easy root growth,"Groundnut, watermelon, millet, coconut"
+Loamy,Balanced sand-silt-clay,Balanced drainage and nutrients,"Maize, vegetables, pulses, fruit"
+Clay,Fine and dense,Strong water retention,"Rice, jute, selected cereals"
+Mountain,Shallow to forest loam,Cool-climate potential,"Apple, tea, barley, potato, spices"
+Desert,Arid and sandy,Drought-tolerant systems,"Pearl millet, barley, mustard, pulses"
+Saline,Salt affected,Requires reclamation and tolerant varieties,"Selected barley, mustard, cotton"
+Peaty,Organic and moisture rich,High organic matter,"Rice, coconut, selected vegetables"

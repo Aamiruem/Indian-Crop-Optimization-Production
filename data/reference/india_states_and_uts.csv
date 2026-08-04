@@ -1,0 +1,37 @@
+state,administrative_type,capital,latitude,longitude,agro_climate_zone,representative_districts,dominant_soils,major_crops,reference_annual_rainfall_mm,reference_mean_temperature_c
+Andaman and Nicobar Islands,Union Territory,Port Blair,11.6234,92.7265,Humid island,South Andaman | North and Middle Andaman | Nicobar,Laterite | Sandy | Alluvial,Rice | Coconut | Arecanut | Banana | Black Pepper | Pineapple,3050,27.0
+Andhra Pradesh,State,Amaravati,16.5062,80.648,Coastal & semi-arid,Guntur | Kurnool | Visakhapatnam,Red | Black | Alluvial,Rice | Maize | Groundnut | Cotton | Sugarcane | Chilli | Tobacco,940,28.0
+Arunachal Pradesh,State,Itanagar,27.0844,93.6053,Eastern Himalayan,Papum Pare | Tawang | East Siang,Mountain | Red | Loamy,Rice | Maize | Finger Millet | Orange | Ginger | Potato,2780,19.0
+Assam,State,Dispur,26.1433,91.7898,Brahmaputra valley,Kamrup | Dibrugarh | Jorhat,Alluvial | Loamy | Clay,Rice | Tea | Jute | Mustard | Potato | Sugarcane,2250,25.0
+Bihar,State,Patna,25.5941,85.1376,Middle Gangetic plain,West Champaran | Patna | Muzaffarpur,Alluvial | Loamy | Clay,Rice | Wheat | Maize | Sugarcane | Lentil | Potato,1180,26.0
+Chandigarh,Union Territory,Chandigarh,30.7333,76.7794,Trans-Gangetic urban fringe,Chandigarh | Manimajra | Burail,Alluvial | Loamy | Sandy,Wheat | Rice | Maize | Mustard | Potato | Peas,1060,24.0
+Chhattisgarh,State,Raipur,21.2514,81.6296,Eastern plateau,Raipur | Durg | Bastar,Red | Laterite | Loamy,Rice | Maize | Chickpea | Soybean | Pigeon Pea | Groundnut,1290,26.5
+Dadra and Nagar Haveli and Daman and Diu,Union Territory,Daman,20.3974,72.8328,Western coastal,Daman | Diu | Silvassa,Black | Laterite | Alluvial,Rice | Finger Millet | Groundnut | Mango | Banana | Sugarcane,1960,27.0
+Delhi,Union Territory,New Delhi,28.6139,77.209,Trans-Gangetic urban fringe,New Delhi | North West Delhi | South West Delhi,Alluvial | Loamy | Sandy,Wheat | Mustard | Pearl Millet | Tomato | Peas | Maize,760,25.5
+Goa,State,Panaji,15.4909,73.8278,West coast,North Goa | South Goa | Ponda,Laterite | Sandy | Alluvial,Rice | Coconut | Cashew | Arecanut | Banana | Mango,3000,27.0
+Gujarat,State,Gandhinagar,23.2156,72.6369,Western dry & coastal,Ahmedabad | Rajkot | Surat,Black | Alluvial | Saline,Cotton | Groundnut | Wheat | Pearl Millet | Sugarcane | Mustard,800,27.5
+Haryana,State,Chandigarh,30.7333,76.7794,Trans-Gangetic plain,Hisar | Karnal | Rohtak,Alluvial | Loamy | Sandy,Wheat | Rice | Mustard | Cotton | Sugarcane | Pearl Millet,620,25.0
+Himachal Pradesh,State,Shimla,31.1048,77.1734,Western Himalayan,Shimla | Kangra | Mandi,Mountain | Loamy | Sandy,Apple | Maize | Wheat | Potato | Ginger | Peas,1250,16.0
+Jammu and Kashmir,Union Territory,Srinagar,34.0837,74.7973,Western Himalayan valleys,Srinagar | Jammu | Anantnag,Mountain | Loamy | Alluvial,Apple | Rice | Wheat | Maize | Saffron | Mustard,1010,13.5
+Jharkhand,State,Ranchi,23.3441,85.3096,Chota Nagpur plateau,Ranchi | Dhanbad | East Singhbhum,Red | Laterite | Loamy,Rice | Maize | Pigeon Pea | Mustard | Potato | Finger Millet,1340,24.5
+Karnataka,State,Bengaluru,12.9716,77.5946,Deccan plateau & coast,Mysuru | Belagavi | Dharwad,Black | Red | Laterite,Finger Millet | Coffee | Sugarcane | Maize | Groundnut | Cotton | Arecanut,1240,24.0
+Kerala,State,Thiruvananthapuram,8.5241,76.9366,Humid west coast,Wayanad | Idukki | Palakkad,Laterite | Alluvial | Peaty,Coconut | Rubber | Banana | Rice | Black Pepper | Cardamom | Coffee,2920,27.0
+Ladakh,Union Territory,Leh,34.1526,77.5771,Cold arid Himalayan,Leh | Kargil | Nubra,Mountain | Sandy | Loamy,Barley | Wheat | Peas | Apple | Potato | Mustard,110,7.0
+Lakshadweep,Union Territory,Kavaratti,10.5667,72.6417,Humid coral island,Kavaratti | Agatti | Minicoy,Sandy | Saline | Peaty,Coconut | Banana | Tapioca | Cucumber | Watermelon | Arecanut,1610,28.0
+Madhya Pradesh,State,Bhopal,23.2599,77.4126,Central plateau,Indore | Bhopal | Jabalpur,Black | Red | Alluvial,Wheat | Soybean | Chickpea | Mustard | Maize | Cotton,1160,25.5
+Maharashtra,State,Mumbai,19.076,72.8777,Western plateau & coast,Nashik | Pune | Nagpur,Black | Laterite | Red,Cotton | Soybean | Sugarcane | Sorghum | Onion | Orange,1120,26.0
+Manipur,State,Imphal,24.817,93.9368,North-eastern hills,Imphal West | Thoubal | Churachandpur,Mountain | Red | Loamy,Rice | Maize | Pineapple | Ginger | Potato | Black Gram,1470,21.0
+Meghalaya,State,Shillong,25.5788,91.8933,North-eastern hills,East Khasi Hills | West Garo Hills | Ri Bhoi,Laterite | Mountain | Loamy,Rice | Maize | Potato | Pineapple | Ginger | Turmeric,2810,18.0
+Mizoram,State,Aizawl,23.7271,92.7176,North-eastern hills,Aizawl | Lunglei | Champhai,Red | Laterite | Mountain,Rice | Maize | Ginger | Turmeric | Orange | Banana,2160,21.5
+Nagaland,State,Kohima,25.6751,94.1086,North-eastern hills,Kohima | Dimapur | Mokokchung,Mountain | Red | Loamy,Rice | Maize | Finger Millet | Potato | Ginger | Pineapple,1800,20.5
+Odisha,State,Bhubaneswar,20.2961,85.8245,Eastern coastal plain,Cuttack | Ganjam | Sambalpur,Red | Laterite | Alluvial,Rice | Groundnut | Green Gram | Black Gram | Jute | Sugarcane,1450,27.0
+Puducherry,Union Territory,Puducherry,11.9416,79.8083,Southern coastal,Puducherry | Karaikal | Yanam,Alluvial | Red | Sandy,Rice | Sugarcane | Groundnut | Coconut | Banana | Cotton,1250,28.0
+Punjab,State,Chandigarh,30.7333,76.7794,Trans-Gangetic plain,Ludhiana | Amritsar | Patiala,Alluvial | Loamy | Sandy,Wheat | Rice | Cotton | Maize | Sugarcane | Potato,650,24.5
+Rajasthan,State,Jaipur,26.9124,75.7873,Western arid,Jaipur | Kota | Udaipur,Desert | Sandy | Alluvial,Wheat | Pearl Millet | Mustard | Chickpea | Barley | Cotton,570,27.0
+Sikkim,State,Gangtok,27.3389,88.6065,Eastern Himalayan,Gangtok | Namchi | Gyalshing,Mountain | Loamy | Red,Maize | Rice | Cardamom | Ginger | Potato | Orange,2730,15.5
+Tamil Nadu,State,Chennai,13.0827,80.2707,Southern plateau & coast,Coimbatore | Thanjavur | Madurai,Red | Black | Alluvial,Rice | Sugarcane | Cotton | Groundnut | Banana | Coconut,950,28.0
+Telangana,State,Hyderabad,17.385,78.4867,Deccan plateau,Warangal | Nizamabad | Karimnagar,Black | Red | Loamy,Rice | Cotton | Maize | Pigeon Pea | Chilli | Groundnut,910,27.0
+Tripura,State,Agartala,23.8315,91.2868,North-eastern hills,West Tripura | Dhalai | Gomati,Red | Laterite | Alluvial,Rice | Rubber | Tea | Pineapple | Potato | Jute,2200,25.0
+Uttar Pradesh,State,Lucknow,26.8467,80.9462,Upper & middle Gangetic plain,Lucknow | Varanasi | Meerut,Alluvial | Loamy | Clay,Wheat | Rice | Sugarcane | Potato | Mustard | Peas,990,25.5
+Uttarakhand,State,Dehradun,30.3165,78.0322,Western Himalayan & Terai,Dehradun | Nainital | Haridwar,Mountain | Alluvial | Loamy,Rice | Wheat | Finger Millet | Apple | Potato | Sugarcane,1550,19.0
+West Bengal,State,Kolkata,22.5726,88.3639,Lower Gangetic plain & hills,Bardhaman | Nadia | Darjeeling,Alluvial | Clay | Mountain,Rice | Jute | Potato | Tea | Mustard | Pineapple,1750,26.0

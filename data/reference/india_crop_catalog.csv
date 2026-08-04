@@ -1,0 +1,46 @@
+crop,crop_group,typical_seasons,suitable_soils,reference_yield_t_ha,optimum_rainfall_mm,optimum_temperature_c,water_need
+Sugarcane,Cash crop,Whole Year,Alluvial | Loamy | Black,71.0,1350,28,High
+Tobacco,Cash crop,Rabi | Whole Year,Sandy | Loamy | Black,1.8,650,24,Medium
+Barley,Cereal,Rabi,Loamy | Alluvial | Sandy | Mountain,2.8,450,18,Low
+Maize,Cereal,Kharif | Rabi | Zaid,Loamy | Alluvial | Black | Red,3.2,800,25,Medium
+Rice,Cereal,Kharif | Rabi,Alluvial | Clay | Loamy,3.8,1250,27,High
+Wheat,Cereal,Rabi,Alluvial | Loamy | Clay,3.5,650,21,Medium
+Cotton,Fibre,Kharif,Black | Alluvial | Red,1.9,850,27,Medium
+Jute,Fibre,Kharif,Alluvial | Clay | Loamy,2.5,1600,27,High
+Apple,Fruit,Perennial,Mountain | Loamy | Sandy,8.0,1000,15,Medium
+Banana,Fruit,Whole Year | Perennial,Loamy | Alluvial | Laterite,32.0,1700,27,High
+Mango,Fruit,Perennial,Loamy | Alluvial | Red | Laterite,10.0,900,27,Medium
+Orange,Fruit,Perennial,Loamy | Red | Laterite,12.0,1100,24,Medium
+Pineapple,Fruit,Perennial,Laterite | Loamy | Red,40.0,1800,25,High
+Watermelon,Fruit,Zaid,Sandy | Loamy | Alluvial,25.0,450,29,Medium
+Finger Millet,Millet,Kharif,Red | Laterite | Mountain | Loamy,1.8,750,24,Low
+Pearl Millet,Millet,Kharif,Sandy | Desert | Loamy,2.0,420,28,Low
+Sorghum,Millet,Kharif | Rabi,Black | Red | Loamy,2.2,550,27,Low
+Cashew,Nut,Perennial,Laterite | Sandy | Red,0.9,1200,27,Low
+Groundnut,Oilseed,Kharif | Zaid,Sandy | Loamy | Red | Black,2.1,750,26,Medium
+Mustard,Oilseed,Rabi,Alluvial | Loamy | Sandy,1.6,500,20,Low
+Sesame,Oilseed,Kharif | Zaid,Sandy | Loamy | Red,0.75,550,27,Low
+Soybean,Oilseed,Kharif,Black | Loamy | Red,1.8,900,25,Medium
+Sunflower,Oilseed,Kharif | Rabi | Zaid,Black | Loamy | Alluvial,1.6,600,25,Low
+Arecanut,Plantation,Perennial,Laterite | Loamy | Alluvial,2.0,2000,26,High
+Coconut,Plantation,Perennial,Sandy | Laterite | Alluvial,9.0,1800,27,High
+Coffee,Plantation,Perennial,Laterite | Mountain | Loamy,1.05,1800,21,High
+Rubber,Plantation,Perennial,Laterite | Loamy | Red,1.65,2200,27,High
+Tea,Plantation,Perennial,Laterite | Mountain | Loamy,2.2,2000,21,High
+Black Gram,Pulse,Kharif | Zaid,Loamy | Black | Alluvial,0.9,700,27,Low
+Chickpea,Pulse,Rabi,Loamy | Black | Alluvial,1.5,480,21,Low
+Green Gram,Pulse,Kharif | Zaid,Loamy | Alluvial | Red,0.85,650,27,Low
+Lentil,Pulse,Rabi,Loamy | Alluvial | Clay,1.25,420,19,Low
+Pigeon Pea,Pulse,Kharif,Loamy | Black | Red,1.35,700,26,Low
+Black Pepper,Spice,Perennial,Laterite | Loamy | Mountain,0.8,2000,25,High
+Cardamom,Spice,Perennial,Mountain | Laterite | Loamy,0.25,2200,20,High
+Chilli,Spice,Kharif | Rabi,Black | Red | Loamy,2.2,800,25,Medium
+Ginger,Spice,Kharif,Loamy | Laterite | Mountain,11.0,1500,24,High
+Saffron,Spice,Rabi,Mountain | Loamy | Sandy,0.005,450,14,Low
+Turmeric,Spice,Kharif,Loamy | Red | Laterite,5.5,1500,26,High
+Tapioca,Tuber,Whole Year,Laterite | Red | Sandy,25.0,1200,26,Medium
+Cucumber,Vegetable,Zaid | Kharif,Sandy | Loamy | Alluvial,15.0,500,27,Medium
+Onion,Vegetable,Kharif | Rabi | Zaid,Loamy | Alluvial | Black,18.0,600,22,Medium
+Peas,Vegetable,Rabi,Loamy | Alluvial | Mountain,6.0,500,18,Medium
+Potato,Vegetable,Rabi | Zaid,Loamy | Alluvial | Mountain,24.0,650,19,Medium
+Tomato,Vegetable,Kharif | Rabi | Zaid,Loamy | Alluvial | Red,28.0,650,23,Medium

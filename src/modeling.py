@@ -179,7 +179,7 @@ def train_and_save(raw: pd.DataFrame, fast: bool = False) -> dict[str, object]:
         .to_dict(orient="index")
     )
     metadata: dict[str, object] = {
-        "project": "Agricultural Production & Crop Yield Prediction System",
+        "project": "India Crop Yield & Seasonal Intelligence System",
         "author": "Aamir Husain Azad",
         "status": "Completed academic major project",
         "trained_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -187,6 +187,12 @@ def train_and_save(raw: pd.DataFrame, fast: bool = False) -> dict[str, object]:
         "data_rows_validated": int(len(cleaned)),
         "training_rows": int(len(X_train)),
         "test_rows": int(len(X_test)),
+        "coverage": {
+            "states_and_union_territories": int(cleaned["state"].nunique()),
+            "crops": int(cleaned["crop"].nunique()),
+            "soils": int(cleaned["soil_type"].nunique()),
+            "seasons": int(cleaned["season"].nunique()),
+        },
         "target": TARGET,
         "best_model": best_name,
         "metrics": {key: round(value, 5) for key, value in best_metrics.items()},

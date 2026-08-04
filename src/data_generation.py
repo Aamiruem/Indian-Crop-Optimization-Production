@@ -13,88 +13,38 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.config import RANDOM_STATE, RAW_DATA_PATH, ROTATION_GUIDE_PATH
+from src.config import (
+    CROP_CATALOG_PATH,
+    INDIA_STATES_PATH,
+    RANDOM_STATE,
+    RAW_DATA_PATH,
+    ROTATION_GUIDE_PATH,
+    SOIL_CATALOG_PATH,
+)
+from src.india_reference import (
+    CROP_PROFILES,
+    SOIL_PROFILES,
+    STATE_PROFILES,
+    crop_catalog_dataframe,
+    soil_catalog_dataframe,
+    state_catalog_dataframe,
+)
 
 
-STATES = {
-    "Bihar": ["West Champaran", "Patna", "Muzaffarpur"],
-    "Punjab": ["Ludhiana", "Amritsar", "Patiala"],
-    "Haryana": ["Hisar", "Karnal", "Rohtak"],
-    "Uttar Pradesh": ["Lucknow", "Varanasi", "Meerut"],
-    "Rajasthan": ["Jaipur", "Kota", "Udaipur"],
-    "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur"],
-    "Maharashtra": ["Nashik", "Pune", "Nagpur"],
-    "Gujarat": ["Ahmedabad", "Rajkot", "Surat"],
-    "West Bengal": ["Bardhaman", "Nadia", "Murshidabad"],
-    "Karnataka": ["Mysuru", "Belagavi", "Dharwad"],
-}
-
-CROPS = [
-    "Rice",
-    "Wheat",
-    "Maize",
-    "Sugarcane",
-    "Cotton",
-    "Groundnut",
-    "Soybean",
-    "Mustard",
-    "Chickpea",
-    "Potato",
-]
-SEASONS = ["Kharif", "Rabi", "Zaid", "Whole Year"]
-SOILS = ["Alluvial", "Black", "Red", "Laterite", "Sandy", "Loamy", "Clay"]
-
-CROP_BASE_YIELD = {
-    "Rice": 3.8,
-    "Wheat": 3.5,
-    "Maize": 3.2,
-    "Sugarcane": 71.0,
-    "Cotton": 1.9,
-    "Groundnut": 2.1,
-    "Soybean": 1.8,
-    "Mustard": 1.6,
-    "Chickpea": 1.5,
-    "Potato": 24.0,
-}
-CROP_RAIN_OPTIMUM = {
-    "Rice": 1_250,
-    "Wheat": 650,
-    "Maize": 800,
-    "Sugarcane": 1_350,
-    "Cotton": 850,
-    "Groundnut": 750,
-    "Soybean": 900,
-    "Mustard": 550,
-    "Chickpea": 500,
-    "Potato": 650,
-}
-CROP_TEMP_OPTIMUM = {
-    "Rice": 27,
-    "Wheat": 21,
-    "Maize": 25,
-    "Sugarcane": 28,
-    "Cotton": 27,
-    "Groundnut": 26,
-    "Soybean": 25,
-    "Mustard": 20,
-    "Chickpea": 21,
-    "Potato": 19,
-}
+SEASONS = ["Kharif", "Rabi", "Zaid", "Whole Year", "Perennial"]
 
 
-def _sample_crop_for_season(rng: np.random.Generator, season: str) -> str:
-    choices = {
-        "Kharif": ["Rice", "Maize", "Cotton", "Groundnut", "Soybean"],
-        "Rabi": ["Wheat", "Mustard", "Chickpea", "Potato", "Maize"],
-        "Zaid": ["Maize", "Groundnut", "Potato", "Rice"],
-        "Whole Year": ["Sugarcane", "Potato", "Rice", "Maize"],
-    }
-    return str(rng.choice(choices[season]))
+def _sample_crop_for_state_and_season(rng: np.random.Generator, state: str, season: str) -> str:
+    state_crops = list(STATE_PROFILES[state]["crops"])
+    choices = [crop for crop in state_crops if season in CROP_PROFILES[crop]["seasons"]]
+    if not choices:
+        choices = [crop for crop, profile in CROP_PROFILES.items() if season in profile["seasons"]]
+    return str(rng.choice(choices))
 
 
-def generate_crop_data(rows: int = 6_400, seed: int = RANDOM_STATE) -> pd.DataFrame:
+def generate_crop_data(rows: int = 12_000, seed: int = RANDOM_STATE) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
-    state_names = list(STATES)
+    state_names = list(STATE_PROFILES)
     records: list[dict[str, object]] = []
 
     soil_effect = {
@@ -105,21 +55,31 @@ def generate_crop_data(rows: int = 6_400, seed: int = RANDOM_STATE) -> pd.DataFr
         "Sandy": -0.10,
         "Loamy": 0.12,
         "Clay": 0.02,
+        "Mountain": -0.01,
+        "Desert": -0.10,
+        "Saline": -0.13,
+        "Peaty": 0.04,
     }
-    season_effect = {"Kharif": 0.04, "Rabi": 0.07, "Zaid": -0.02, "Whole Year": 0.09}
+    season_effect = {"Kharif": 0.04, "Rabi": 0.07, "Zaid": -0.02, "Whole Year": 0.09, "Perennial": 0.06}
 
     for idx in range(rows):
         state = str(rng.choice(state_names))
-        district = str(rng.choice(STATES[state]))
-        season = str(rng.choice(SEASONS, p=[0.40, 0.36, 0.10, 0.14]))
-        crop = _sample_crop_for_season(rng, season)
-        soil = str(rng.choice(SOILS, p=[0.24, 0.15, 0.13, 0.08, 0.10, 0.20, 0.10]))
+        state_profile = STATE_PROFILES[state]
+        district = str(rng.choice(state_profile["districts"]))
+        season = str(rng.choice(SEASONS, p=[0.38, 0.32, 0.09, 0.09, 0.12]))
+        crop = _sample_crop_for_state_and_season(rng, state, season)
+        crop_profile = CROP_PROFILES[crop]
+        preferred_soils = [soil for soil in state_profile["soils"] if soil in crop_profile["soils"]]
+        soil_pool = preferred_soils or list(state_profile["soils"])
+        soil = str(rng.choice(soil_pool))
         year = int(rng.integers(2010, 2025))
 
         area = float(np.exp(rng.normal(5.25, 1.02)))
-        rainfall = float(np.clip(rng.normal(CROP_RAIN_OPTIMUM[crop], 270), 180, 2_350))
-        temperature = float(np.clip(rng.normal(CROP_TEMP_OPTIMUM[crop], 4.0), 12, 39))
-        humidity = float(np.clip(45 + rainfall / 36 + rng.normal(0, 8), 28, 96))
+        rain_centre = 0.72 * float(crop_profile["rain_opt"]) + 0.28 * float(state_profile["rainfall"])
+        temp_centre = 0.72 * float(crop_profile["temp_opt"]) + 0.28 * float(state_profile["temperature"])
+        rainfall = float(np.clip(rng.normal(rain_centre, max(120, rain_centre * 0.18)), 60, 3_600))
+        temperature = float(np.clip(rng.normal(temp_centre, 3.2), 4, 42))
+        humidity = float(np.clip(40 + rainfall / 42 + rng.normal(0, 8), 20, 97))
         soil_ph = float(np.clip(rng.normal(6.6, 0.72), 4.3, 8.7))
         nitrogen = float(np.clip(rng.normal(86, 24), 20, 165))
         phosphorus = float(np.clip(rng.normal(47, 15), 8, 105))
@@ -128,8 +88,8 @@ def generate_crop_data(rows: int = 6_400, seed: int = RANDOM_STATE) -> pd.DataFr
         fertilizer = float(np.clip(rng.normal(125, 38), 20, 260))
         pesticide = float(np.clip(rng.normal(2.6, 0.9), 0.2, 6.8))
 
-        rain_fit = np.exp(-((rainfall - CROP_RAIN_OPTIMUM[crop]) / 650) ** 2)
-        temp_fit = np.exp(-((temperature - CROP_TEMP_OPTIMUM[crop]) / 9.0) ** 2)
+        rain_fit = np.exp(-((rainfall - float(crop_profile["rain_opt"])) / max(450, float(crop_profile["rain_opt"]) * 0.48)) ** 2)
+        temp_fit = np.exp(-((temperature - float(crop_profile["temp_opt"])) / 8.0) ** 2)
         nutrient_fit = np.clip((0.5 * nitrogen + 0.3 * phosphorus + 0.2 * potassium) / 95, 0.45, 1.35)
         ph_fit = np.exp(-((soil_ph - 6.6) / 1.7) ** 2)
         water_security = np.clip(0.55 * rain_fit + 0.45 * irrigation / 100, 0.25, 1.15)
@@ -146,8 +106,9 @@ def generate_crop_data(rows: int = 6_400, seed: int = RANDOM_STATE) -> pd.DataFr
             + season_effect[season]
         )
         noise = rng.normal(0, 0.065)
-        yield_value = max(0.25, CROP_BASE_YIELD[crop] * technology_trend * (factor + noise))
-        previous_yield = max(0.2, yield_value * rng.normal(0.96, 0.10))
+        minimum_yield = max(0.001, float(crop_profile["base_yield"]) * 0.08)
+        yield_value = max(minimum_yield, float(crop_profile["base_yield"]) * technology_trend * (factor + noise))
+        previous_yield = max(minimum_yield, yield_value * rng.normal(0.96, 0.10))
         previous_production = previous_yield * area * rng.normal(1.0, 0.05)
         production = yield_value * area
 
@@ -233,19 +194,22 @@ def generate_rotation_guide() -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["previous_crop", "recommended_crop", "next_season", "preferred_soil", "base_score", "reason"])
 
 
-def write_demo_data(rows: int = 6_400, seed: int = RANDOM_STATE, path: Path = RAW_DATA_PATH) -> pd.DataFrame:
+def write_demo_data(rows: int = 12_000, seed: int = RANDOM_STATE, path: Path = RAW_DATA_PATH) -> pd.DataFrame:
     clean_base = generate_crop_data(rows=rows, seed=seed)
     dirty = inject_quality_issues(clean_base, seed=seed)
     path.parent.mkdir(parents=True, exist_ok=True)
     dirty.to_csv(path, index=False)
     ROTATION_GUIDE_PATH.parent.mkdir(parents=True, exist_ok=True)
     generate_rotation_guide().to_csv(ROTATION_GUIDE_PATH, index=False)
+    state_catalog_dataframe().to_csv(INDIA_STATES_PATH, index=False)
+    crop_catalog_dataframe().to_csv(CROP_CATALOG_PATH, index=False)
+    soil_catalog_dataframe().to_csv(SOIL_CATALOG_PATH, index=False)
     return dirty
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate the academic crop-yield demo dataset.")
-    parser.add_argument("--rows", type=int, default=6_400)
+    parser.add_argument("--rows", type=int, default=12_000)
     parser.add_argument("--seed", type=int, default=RANDOM_STATE)
     args = parser.parse_args()
     data = write_demo_data(rows=args.rows, seed=args.seed)

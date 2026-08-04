@@ -1,157 +1,409 @@
 {
-  "project": "Agricultural Production & Crop Yield Prediction System",
+  "project": "India Crop Yield & Seasonal Intelligence System",
   "author": "Aamir Husain Azad",
   "status": "Completed academic major project",
-  "trained_at_utc": "2026-08-04T18:38:38.558484+00:00",
-  "data_rows_raw": 6442,
-  "data_rows_validated": 6400,
-  "training_rows": 5120,
-  "test_rows": 1280,
+  "trained_at_utc": "2026-08-04T19:36:09.701461+00:00",
+  "data_rows_raw": 12042,
+  "data_rows_validated": 12000,
+  "training_rows": 9600,
+  "test_rows": 2400,
+  "coverage": {
+    "states_and_union_territories": 36,
+    "crops": 45,
+    "soils": 11,
+    "seasons": 5
+  },
   "target": "yield_tonnes_per_hectare",
-  "best_model": "Random Forest",
+  "best_model": "Extra Trees",
   "metrics": {
-    "MAE": 0.48856,
-    "RMSE": 1.36762,
-    "R2": 0.9917,
-    "MAPE": 6.2464
+    "MAE": 0.63184,
+    "RMSE": 1.49713,
+    "R2": 0.99239,
+    "MAPE": 6.53055
   },
   "cleaning_report": {
     "before": {
-      "rows": 6442,
+      "rows": 12042,
       "columns": 21,
-      "missing_cells": 533,
+      "missing_cells": 1017,
       "duplicate_rows": 42,
-      "outlier_cells_iqr": 3531,
-      "completeness_pct": 99.61
+      "outlier_cells_iqr": 6887,
+      "completeness_pct": 99.6
     },
     "after": {
-      "rows": 6400,
+      "rows": 12000,
       "columns": 21,
       "missing_cells": 0,
       "duplicate_rows": 0,
-      "outlier_cells_iqr": 3312,
+      "outlier_cells_iqr": 6418,
       "completeness_pct": 100.0
     },
     "actions": [
       "Removed 42 duplicate records",
       "Converted 6 invalid area_hectares values to missing",
+      "Converted 5 invalid rainfall_mm values to missing",
       "Converted 6 invalid humidity_pct values to missing",
       "Converted 6 invalid soil_ph values to missing",
-      "Converted 4 invalid fertilizer_kg_ha values to missing"
+      "Converted 3 invalid fertilizer_kg_ha values to missing"
     ],
     "clip_limits": {
       "area_hectares": [
-        18.8078,
-        1787.2299
+        17.5598,
+        2048.868
       ],
       "rainfall_mm": [
-        180.0,
-        1681.2566
+        373.1544,
+        2429.5321
       ],
       "nitrogen_kg_ha": [
-        28.8497,
-        139.9306
+        30.3396,
+        141.3601
       ],
       "phosphorus_kg_ha": [
-        12.2088,
-        81.9604
+        12.0499,
+        83.0502
       ],
       "potassium_kg_ha": [
-        12.0393,
-        91.9114
+        12.3995,
+        90.4705
       ],
       "fertilizer_kg_ha": [
-        36.0369,
-        214.1102
+        35.6686,
+        214.1702
       ],
       "pesticide_kg_ha": [
         0.5,
-        4.7501
+        4.78
       ],
       "previous_production_tonnes": [
-        39.568,
-        30256.2751
+        34.4193,
+        37706.3877
       ]
     }
   },
   "processed_quality": {
-    "rows": 6400,
+    "rows": 12000,
     "columns": 21,
     "missing_cells": 0,
     "duplicate_rows": 0,
-    "outlier_cells_iqr": 3312,
+    "outlier_cells_iqr": 6418,
     "completeness_pct": 100.0
   },
   "crop_yield_ranges": {
+    "Apple": {
+      "min": 5.2901,
+      "median": 8.1449,
+      "max": 10.1013,
+      "mean": 8.0514,
+      "std": 1.0405
+    },
+    "Arecanut": {
+      "min": 1.3713,
+      "median": 2.001,
+      "max": 2.4956,
+      "mean": 1.9889,
+      "std": 0.2693
+    },
+    "Banana": {
+      "min": 20.7561,
+      "median": 33.5717,
+      "max": 44.1087,
+      "mean": 33.4552,
+      "std": 4.6201
+    },
+    "Barley": {
+      "min": 1.6648,
+      "median": 2.7156,
+      "max": 3.5734,
+      "mean": 2.7007,
+      "std": 0.4461
+    },
+    "Black Gram": {
+      "min": 0.5719,
+      "median": 0.9199,
+      "max": 1.128,
+      "mean": 0.9167,
+      "std": 0.1009
+    },
+    "Black Pepper": {
+      "min": 0.5395,
+      "median": 0.8494,
+      "max": 1.009,
+      "mean": 0.8269,
+      "std": 0.1078
+    },
+    "Cardamom": {
+      "min": 0.1894,
+      "median": 0.2573,
+      "max": 0.3349,
+      "mean": 0.2595,
+      "std": 0.0329
+    },
+    "Cashew": {
+      "min": 0.5686,
+      "median": 0.7834,
+      "max": 1.0144,
+      "mean": 0.8013,
+      "std": 0.1008
+    },
     "Chickpea": {
-      "min": 0.9908,
-      "median": 1.5907,
-      "max": 2.0591,
-      "mean": 1.577,
-      "std": 0.1891
+      "min": 1.0921,
+      "median": 1.6503,
+      "max": 2.0046,
+      "mean": 1.645,
+      "std": 0.1843
+    },
+    "Chilli": {
+      "min": 1.5532,
+      "median": 2.3016,
+      "max": 3.1488,
+      "mean": 2.2793,
+      "std": 0.2598
+    },
+    "Coconut": {
+      "min": 6.2927,
+      "median": 9.2615,
+      "max": 12.0578,
+      "mean": 9.2378,
+      "std": 1.1888
+    },
+    "Coffee": {
+      "min": 0.7935,
+      "median": 1.0661,
+      "max": 1.3752,
+      "mean": 1.0744,
+      "std": 0.1507
     },
     "Cotton": {
-      "min": 1.0015,
-      "median": 1.9514,
-      "max": 2.5707,
-      "mean": 1.9354,
-      "std": 0.2346
+      "min": 1.3995,
+      "median": 2.0169,
+      "max": 2.6969,
+      "mean": 2.0069,
+      "std": 0.2096
+    },
+    "Cucumber": {
+      "min": 7.4395,
+      "median": 12.1749,
+      "max": 19.2334,
+      "mean": 12.1245,
+      "std": 1.7746
+    },
+    "Finger Millet": {
+      "min": 1.0613,
+      "median": 1.6949,
+      "max": 2.3547,
+      "mean": 1.6965,
+      "std": 0.2376
+    },
+    "Ginger": {
+      "min": 7.2627,
+      "median": 11.0747,
+      "max": 14.6994,
+      "mean": 10.9825,
+      "std": 1.3884
+    },
+    "Green Gram": {
+      "min": 0.6883,
+      "median": 0.8343,
+      "max": 1.0899,
+      "mean": 0.8321,
+      "std": 0.096
     },
     "Groundnut": {
-      "min": 1.2398,
-      "median": 2.1192,
-      "max": 2.8038,
-      "mean": 2.1026,
-      "std": 0.2616
+      "min": 1.0884,
+      "median": 2.04,
+      "max": 2.7806,
+      "mean": 2.0374,
+      "std": 0.2725
+    },
+    "Jute": {
+      "min": 1.9891,
+      "median": 2.6931,
+      "max": 3.4323,
+      "mean": 2.6758,
+      "std": 0.258
+    },
+    "Lentil": {
+      "min": 0.9045,
+      "median": 1.2834,
+      "max": 1.4164,
+      "mean": 1.2475,
+      "std": 0.1537
     },
     "Maize": {
-      "min": 2.0303,
-      "median": 3.3239,
-      "max": 4.6589,
-      "mean": 3.3044,
-      "std": 0.4145
+      "min": 1.7939,
+      "median": 3.2567,
+      "max": 4.5296,
+      "mean": 3.2255,
+      "std": 0.4451
+    },
+    "Mango": {
+      "min": 7.0506,
+      "median": 10.0649,
+      "max": 12.5112,
+      "mean": 10.0378,
+      "std": 1.4951
     },
     "Mustard": {
-      "min": 1.0265,
-      "median": 1.7075,
-      "max": 2.1602,
-      "mean": 1.6803,
-      "std": 0.2
+      "min": 1.0337,
+      "median": 1.7252,
+      "max": 2.1659,
+      "mean": 1.705,
+      "std": 0.2004
+    },
+    "Onion": {
+      "min": 11.2332,
+      "median": 18.715,
+      "max": 23.2478,
+      "mean": 18.8025,
+      "std": 2.257
+    },
+    "Orange": {
+      "min": 7.2978,
+      "median": 11.5277,
+      "max": 16.8515,
+      "mean": 11.5401,
+      "std": 1.8224
+    },
+    "Pearl Millet": {
+      "min": 1.1351,
+      "median": 1.9225,
+      "max": 2.6857,
+      "mean": 1.9522,
+      "std": 0.2764
+    },
+    "Peas": {
+      "min": 4.1198,
+      "median": 6.4866,
+      "max": 8.3882,
+      "mean": 6.4747,
+      "std": 0.7459
+    },
+    "Pigeon Pea": {
+      "min": 1.0558,
+      "median": 1.4184,
+      "max": 1.8007,
+      "mean": 1.4104,
+      "std": 0.1668
+    },
+    "Pineapple": {
+      "min": 28.4005,
+      "median": 41.1581,
+      "max": 51.5119,
+      "mean": 40.7355,
+      "std": 5.0246
     },
     "Potato": {
-      "min": 15.306,
-      "median": 25.3514,
-      "max": 34.4624,
-      "mean": 25.0701,
-      "std": 3.1611
+      "min": 12.4539,
+      "median": 23.7442,
+      "max": 32.9067,
+      "mean": 23.6405,
+      "std": 3.4579
     },
     "Rice": {
-      "min": 2.282,
-      "median": 3.9249,
-      "max": 5.4153,
-      "mean": 3.8888,
-      "std": 0.5073
+      "min": 2.3836,
+      "median": 4.0811,
+      "max": 5.3311,
+      "mean": 4.0523,
+      "std": 0.4542
+    },
+    "Rubber": {
+      "min": 1.2247,
+      "median": 1.6755,
+      "max": 2.2163,
+      "mean": 1.67,
+      "std": 0.214
+    },
+    "Saffron": {
+      "min": 0.004,
+      "median": 0.005,
+      "max": 0.0059,
+      "mean": 0.0049,
+      "std": 0.0006
+    },
+    "Sesame": {
+      "min": 0.3685,
+      "median": 0.551,
+      "max": 0.8671,
+      "mean": 0.5803,
+      "std": 0.133
+    },
+    "Sorghum": {
+      "min": 1.4053,
+      "median": 2.2377,
+      "max": 2.6713,
+      "mean": 2.1999,
+      "std": 0.2482
     },
     "Soybean": {
-      "min": 1.1646,
-      "median": 1.8647,
-      "max": 2.5315,
-      "mean": 1.8498,
-      "std": 0.2258
+      "min": 1.1861,
+      "median": 1.845,
+      "max": 2.342,
+      "mean": 1.8339,
+      "std": 0.2093
     },
     "Sugarcane": {
-      "min": 51.6016,
-      "median": 76.9006,
-      "max": 96.6188,
-      "mean": 76.4269,
-      "std": 8.6218
+      "min": 59.9049,
+      "median": 80.792,
+      "max": 100.7096,
+      "mean": 80.5157,
+      "std": 6.9266
+    },
+    "Sunflower": {
+      "min": 1.09,
+      "median": 1.5763,
+      "max": 2.011,
+      "mean": 1.5538,
+      "std": 0.2485
+    },
+    "Tapioca": {
+      "min": 15.491,
+      "median": 23.997,
+      "max": 34.7699,
+      "mean": 24.0089,
+      "std": 3.4333
+    },
+    "Tea": {
+      "min": 1.5722,
+      "median": 2.3396,
+      "max": 3.0197,
+      "mean": 2.3413,
+      "std": 0.2745
+    },
+    "Tobacco": {
+      "min": 1.1737,
+      "median": 1.894,
+      "max": 2.3561,
+      "mean": 1.8789,
+      "std": 0.2394
+    },
+    "Tomato": {
+      "min": 18.8291,
+      "median": 31.0435,
+      "max": 39.5848,
+      "mean": 30.2266,
+      "std": 3.6349
+    },
+    "Turmeric": {
+      "min": 3.417,
+      "median": 5.2898,
+      "max": 6.8917,
+      "mean": 5.3219,
+      "std": 0.7858
+    },
+    "Watermelon": {
+      "min": 11.2755,
+      "median": 19.617,
+      "max": 26.6201,
+      "mean": 19.2746,
+      "std": 3.3336
     },
     "Wheat": {
-      "min": 2.4309,
-      "median": 3.7002,
-      "max": 4.8707,
-      "mean": 3.6716,
-      "std": 0.4337
+      "min": 2.3131,
+      "median": 3.9605,
+      "max": 4.7979,
+      "mean": 3.947,
+      "std": 0.3382
     }
   },
   "runtime": {
