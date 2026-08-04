@@ -1,0 +1,6 @@
+-r requirements.txt
+xgboost>=3.0,<4
+shap>=0.48,<1
+tensorflow-cpu>=2.18,<3; python_version < "3.13"
+keras>=3.8,<4; python_version < "3.13"
+jupyterlab>=4.3,<5

@@ -1,0 +1,164 @@
+{
+  "project": "Agricultural Production & Crop Yield Prediction System",
+  "author": "Aamir Husain Azad",
+  "status": "Completed academic major project",
+  "trained_at_utc": "2026-08-04T18:38:38.558484+00:00",
+  "data_rows_raw": 6442,
+  "data_rows_validated": 6400,
+  "training_rows": 5120,
+  "test_rows": 1280,
+  "target": "yield_tonnes_per_hectare",
+  "best_model": "Random Forest",
+  "metrics": {
+    "MAE": 0.48856,
+    "RMSE": 1.36762,
+    "R2": 0.9917,
+    "MAPE": 6.2464
+  },
+  "cleaning_report": {
+    "before": {
+      "rows": 6442,
+      "columns": 21,
+      "missing_cells": 533,
+      "duplicate_rows": 42,
+      "outlier_cells_iqr": 3531,
+      "completeness_pct": 99.61
+    },
+    "after": {
+      "rows": 6400,
+      "columns": 21,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "outlier_cells_iqr": 3312,
+      "completeness_pct": 100.0
+    },
+    "actions": [
+      "Removed 42 duplicate records",
+      "Converted 6 invalid area_hectares values to missing",
+      "Converted 6 invalid humidity_pct values to missing",
+      "Converted 6 invalid soil_ph values to missing",
+      "Converted 4 invalid fertilizer_kg_ha values to missing"
+    ],
+    "clip_limits": {
+      "area_hectares": [
+        18.8078,
+        1787.2299
+      ],
+      "rainfall_mm": [
+        180.0,
+        1681.2566
+      ],
+      "nitrogen_kg_ha": [
+        28.8497,
+        139.9306
+      ],
+      "phosphorus_kg_ha": [
+        12.2088,
+        81.9604
+      ],
+      "potassium_kg_ha": [
+        12.0393,
+        91.9114
+      ],
+      "fertilizer_kg_ha": [
+        36.0369,
+        214.1102
+      ],
+      "pesticide_kg_ha": [
+        0.5,
+        4.7501
+      ],
+      "previous_production_tonnes": [
+        39.568,
+        30256.2751
+      ]
+    }
+  },
+  "processed_quality": {
+    "rows": 6400,
+    "columns": 21,
+    "missing_cells": 0,
+    "duplicate_rows": 0,
+    "outlier_cells_iqr": 3312,
+    "completeness_pct": 100.0
+  },
+  "crop_yield_ranges": {
+    "Chickpea": {
+      "min": 0.9908,
+      "median": 1.5907,
+      "max": 2.0591,
+      "mean": 1.577,
+      "std": 0.1891
+    },
+    "Cotton": {
+      "min": 1.0015,
+      "median": 1.9514,
+      "max": 2.5707,
+      "mean": 1.9354,
+      "std": 0.2346
+    },
+    "Groundnut": {
+      "min": 1.2398,
+      "median": 2.1192,
+      "max": 2.8038,
+      "mean": 2.1026,
+      "std": 0.2616
+    },
+    "Maize": {
+      "min": 2.0303,
+      "median": 3.3239,
+      "max": 4.6589,
+      "mean": 3.3044,
+      "std": 0.4145
+    },
+    "Mustard": {
+      "min": 1.0265,
+      "median": 1.7075,
+      "max": 2.1602,
+      "mean": 1.6803,
+      "std": 0.2
+    },
+    "Potato": {
+      "min": 15.306,
+      "median": 25.3514,
+      "max": 34.4624,
+      "mean": 25.0701,
+      "std": 3.1611
+    },
+    "Rice": {
+      "min": 2.282,
+      "median": 3.9249,
+      "max": 5.4153,
+      "mean": 3.8888,
+      "std": 0.5073
+    },
+    "Soybean": {
+      "min": 1.1646,
+      "median": 1.8647,
+      "max": 2.5315,
+      "mean": 1.8498,
+      "std": 0.2258
+    },
+    "Sugarcane": {
+      "min": 51.6016,
+      "median": 76.9006,
+      "max": 96.6188,
+      "mean": 76.4269,
+      "std": 8.6218
+    },
+    "Wheat": {
+      "min": 2.4309,
+      "median": 3.7002,
+      "max": 4.8707,
+      "mean": 3.6716,
+      "std": 0.4337
+    }
+  },
+  "runtime": {
+    "python": "3.12.13",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  },
+  "disclaimer": "Synthetic academic demonstration data; not validated for real farm decisions."
+}
