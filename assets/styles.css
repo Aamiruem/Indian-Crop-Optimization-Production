@@ -55,30 +55,50 @@ h1, h2, h3, [data-testid="stMetricValue"] {
 [data-testid="stSidebar"] .stButton > button:hover { color:white !important; background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.10) !important; transform:translateX(3px); }
 [data-testid="stSidebar"] .stButton > button[kind="primary"] { color:white !important; background:linear-gradient(90deg,rgba(167,217,72,.30),rgba(255,255,255,.08)) !important; border-color:rgba(194,234,124,.22) !important; box-shadow:inset 3px 0 0 var(--lime); }
 
-.block-container { max-width: 1500px; padding-top: 1.1rem; padding-bottom: 4rem; }
+.block-container {
+  max-width: 1500px;
+  /* Keep the custom project header below Streamlit's native toolbar. */
+  padding-top: 4.5rem;
+  padding-bottom: 4rem;
+}
 
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: .78rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: linear-gradient(100deg, rgba(255,255,255,.96), rgba(237,248,239,.92));
-  box-shadow: 0 10px 35px rgba(25,70,48,.07);
+  gap: 1.25rem;
+  min-height: 5.65rem;
+  padding: .82rem 1rem;
+  border: 1px solid #d7e8da;
+  border-radius: 1.15rem;
+  background:
+    radial-gradient(circle at 92% 18%, rgba(167,217,72,.15), transparent 12rem),
+    linear-gradient(105deg, rgba(255,255,255,.98), rgba(238,248,239,.96));
+  box-shadow: 0 12px 38px rgba(25,70,48,.09);
   backdrop-filter: blur(14px);
   margin-bottom: 1rem;
+  overflow: visible;
 }
-.topbar-name { font-family: 'Manrope'; font-weight: 800; color: var(--green-dark); }
-.topbar-owner { display:flex; align-items:center; min-width:max-content; }
-.topbar-owner > span:last-child { display:flex; flex-direction:column; line-height:1.12; }
-.topbar-owner small { color:#6b7d74; font-size:.65rem; font-weight:700; margin-top:.18rem; }
-.topbar-role { color: var(--muted); font-size:.72rem; font-weight:700; margin-left:.55rem; padding-left:.55rem; border-left:1px solid var(--line); }
+.topbar-brand { display:flex; align-items:center; gap:.78rem; min-width:0; }
+.topbar-logo {
+  width:3.65rem;
+  height:3.65rem;
+  flex:0 0 3.65rem;
+  border-radius:1rem;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(15,76,47,.18);
+}
+.topbar-logo svg { display:block; width:100%; height:100%; }
+.topbar-owner { display:flex; flex-direction:column; justify-content:center; min-width:0; line-height:1.12; }
+.topbar-eyebrow { display:flex; align-items:center; color:#658176; font-size:.58rem; font-weight:800; letter-spacing:.105em; }
+.topbar-identity { display:flex; align-items:center; flex-wrap:wrap; gap:.48rem; margin:.18rem 0 .13rem; }
+.topbar-name { font-family:'Manrope'; font-size:1.05rem; line-height:1.12; font-weight:800; color:#0f5132; letter-spacing:-.02em; }
+.topbar-owner small { color:#526b5e; font-size:.67rem; font-weight:700; }
+.topbar-role { color:#4c6759; font-size:.66rem; font-weight:800; padding:.18rem .45rem; border:1px solid #d5e6d8; border-radius:999px; background:#f3f8f2; }
 .topbar-meta { color: var(--muted); font-size: .82rem; }
-.topbar-intelligence { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:.4rem; }
-.topbar-intelligence span { color:#26563e; background:#edf6ed; border:1px solid #d4e7d7; padding:.28rem .52rem; border-radius:999px; font-size:.67rem; font-weight:800; }
-.status-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lime); display: inline-block; margin-right: .35rem; box-shadow: 0 0 0 .25rem rgba(167,217,72,.2); }
+.topbar-intelligence { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:.42rem; max-width:48%; }
+.topbar-intelligence span { color:#245b3c; background:rgba(242,249,240,.96); border:1px solid #d3e6d6; padding:.38rem .62rem; border-radius:999px; font-size:.66rem; line-height:1; font-weight:800; white-space:nowrap; box-shadow:0 3px 10px rgba(20,90,57,.04); }
+.status-dot { width:.42rem; height:.42rem; border-radius:50%; background:var(--lime); display:inline-block; margin-right:.24rem; box-shadow:0 0 0 .19rem rgba(167,217,72,.18); }
 .quick-nav-label { display:flex; justify-content:space-between; align-items:center; gap:1rem; color:#658176; font-size:.62rem; font-weight:800; letter-spacing:.14em; margin:-.25rem .2rem .28rem; }
 .quick-nav-label b { color:var(--green-dark); background:#e8f3e8; border-radius:999px; padding:.22rem .48rem; letter-spacing:0; }
 
@@ -253,18 +273,24 @@ div[data-testid="stHorizontalBlock"]:has(.hero-copy) [data-testid="stImage"] img
 @media (max-width: 900px) {
   .pipeline-strip { grid-template-columns: 1fr 1fr; }
   .topbar-meta { display:none; }
-  .topbar { align-items:flex-start; flex-direction:column; }
-  .topbar-intelligence { justify-content:flex-start; }
+  .topbar { align-items:flex-start; flex-direction:column; gap:.72rem; }
+  .topbar-intelligence { justify-content:flex-start; max-width:100%; }
   .architecture-flow, .score-grid { grid-template-columns:1fr 1fr; }
   .doc-grid { grid-template-columns:1fr; }
 }
 @media (max-width: 600px) {
+  .block-container { padding-top:4.1rem; }
   .pipeline-strip { grid-template-columns: 1fr; }
   .hero { padding: 1.3rem; }
   .architecture-flow, .score-grid { grid-template-columns:1fr; }
   .weather-hero { grid-template-columns:auto 1fr; }
   .weather-temp { grid-column:1 / -1; font-size:2.2rem; }
-  .topbar-intelligence span:nth-child(n+3) { display:none; }
+  .topbar { padding:.72rem; }
+  .topbar-logo { width:3.1rem; height:3.1rem; flex-basis:3.1rem; }
+  .topbar-name { font-size:.95rem; }
+  .topbar-role { font-size:.6rem; }
+  .topbar-owner small { font-size:.61rem; }
+  .topbar-intelligence span { font-size:.61rem; }
   .quick-nav-label b { display:none; }
   .crop-card-copy { min-height:0; }
 }
