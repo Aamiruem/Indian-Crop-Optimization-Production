@@ -31,15 +31,16 @@ def render(metadata: dict[str, object], states: pd.DataFrame, crops: pd.DataFram
             """
             <div class="doc-grid">
               <div class="doc-card"><strong>01 · Problem</strong><span>Agricultural planning becomes difficult when weather, soil, crop, season, farm inputs, geography, and production history are analysed separately.</span></div>
-              <div class="doc-card"><strong>02 · Solution</strong><span>A reusable AI/ML pipeline joins national reference coverage, validated model data, live weather, seasonal scoring, yield prediction, and explainable evaluation.</span></div>
+              <div class="doc-card"><strong>02 · Solution</strong><span>A reusable AI/ML pipeline joins national reference coverage, 45 crop visuals, Hindi–English names, validated model data, live weather, seasonal scoring, yield prediction, and explainable evaluation.</span></div>
               <div class="doc-card"><strong>03 · Users</strong><span>Students, interviewers, analysts, researchers, agricultural planners, and portfolio reviewers who need a clear demonstration of end-to-end ML engineering.</span></div>
-              <div class="doc-card"><strong>04 · Decision outputs</strong><span>Yield estimate, state crop profile, weather-risk signals, crop/soil shortlist, rotation options, model diagnostics, downloadable data, and batch predictions.</span></div>
+              <div class="doc-card"><strong>04 · Decision outputs</strong><span>Visual crop identification, yield estimate, bilingual state crop/soil profile, weather-risk signals, crop/soil shortlist, rotation options, model diagnostics, downloadable data, and batch predictions.</span></div>
             </div>
             """,
             unsafe_allow_html=True,
         )
         st.markdown("#### What is implemented")
         features = [
+            ("Bilingual visual crop library", "Forty-five optimized crop images with English–Hindi names, searchable group/season/soil filters, and crop-specific water and climate guidance."),
             ("Nationwide reference intelligence", "All states and union territories with capitals, coordinates, agro-climate zones, representative districts, soils, crops, rainfall, and temperature."),
             ("Advanced data quality", "Missing-value detection, range rules, duplicate removal, grouped imputation, input winsorization, completeness tracking, and leakage protection."),
             ("Agricultural feature engineering", "Nutrient index, water availability, climate stress, soil-pH distance, history proxy, input intensity, crop–season interaction, and technology trend."),
@@ -77,7 +78,8 @@ def render(metadata: dict[str, object], states: pd.DataFrame, crops: pd.DataFram
                 ("src/modeling.py", "Four-model training, selection, diagnostics, importance, and metadata"),
                 ("src/weather_service.py", "Open-Meteo client, offline climate fallback, WMO labels, and risk rules"),
                 ("src/advisory.py", "Transparent seasonal crop and soil suitability scoring"),
-                ("dashboard_pages/", "Eleven designed dashboard experiences"),
+                ("dashboard_pages/", "Twelve designed dashboard experiences, including the bilingual crop image library"),
+                ("assets/images/crops/", "Forty-five optimized crop visuals mapped to English–Hindi crop profiles"),
                 ("assets/images/", "Project hero and seasonal crop visuals"),
                 ("data/", "Raw, processed, state, crop, soil, and rotation reference files"),
                 ("models/", "Saved pipeline, metrics, predictions, comparison, and feature importance"),

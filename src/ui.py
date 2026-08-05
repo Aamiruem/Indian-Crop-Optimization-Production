@@ -1,4 +1,3 @@
-
 from __future__ import annotations
 
 import streamlit as st
@@ -18,28 +17,14 @@ def navigate_to(page: str) -> None:
 
 def topbar(metadata: dict[str, object] | None = None, current_page: str = "Overview") -> None:
     model = str(metadata.get("best_model", "ML pipeline")) if metadata else "ML pipeline"
-    logo_path = ROOT_DIR / "assets" / "leaf-mark.svg"
-    logo_markup = logo_path.read_text(encoding="utf-8") if logo_path.exists() else "🌾"
     st.markdown(
         f"""
         <div class="topbar">
-          <div class="topbar-brand">
-            <div class="topbar-logo" title="Bharat Crop Intelligence agriculture logo">{logo_markup}</div>
-            <div class="topbar-owner">
-              <span class="topbar-eyebrow"><i class="status-dot"></i> AGRICULTURAL AI/ML · MAJOR PROJECT</span>
-              <div class="topbar-identity">
-                <b class="topbar-name">Aamir Husain Azad</b>
-                <span class="topbar-role">AI/ML Engineer · Project Author</span>
-              </div>
-              <small>India Crop Yield &amp; Seasonal Intelligence System</small>
-            </div>
+          <div class="topbar-owner">
+            <span class="status-dot"></span>
+            <span><b class="topbar-name">Aamir Husain Azad</b><small>AI/ML Engineer · Project Author</small></span>
           </div>
-          <div class="topbar-intelligence">
-            <span>🇮🇳 India · 36 regions</span>
-            <span>🌾 45 crops</span>
-            <span>🌦 Live weather</span>
-            <span>🧠 {model}</span>
-          </div>
+          <div class="topbar-intelligence"><span>🇮🇳 36 regions</span><span>🌾 45 crops</span><span>🌦 Live weather</span><span>🧠 {model}</span></div>
         </div>
         """,
         unsafe_allow_html=True,

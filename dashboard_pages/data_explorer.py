@@ -5,6 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from src.config import TARGET
+from src.india_reference import crop_display_name, soil_display_name
 from src.ui import section
 from src.visuals import PALETTE, style_figure
 
@@ -15,7 +16,7 @@ def render(df: pd.DataFrame) -> None:
     with st.expander("Filter records", expanded=True):
         a, b, c, d = st.columns(4)
         states = a.multiselect("State", sorted(df["state"].unique()), placeholder="All states")
-        crops = b.multiselect("Crop", sorted(df["crop"].unique()), placeholder="All crops")
+        crops = b.multiselect("Crop · फसल", sorted(df["crop"].unique()), placeholder="All crops", format_func=crop_display_name)
         seasons = c.multiselect("Season", sorted(df["season"].unique()), placeholder="All seasons")
         year_range = d.slider("Year", int(df["year"].min()), int(df["year"].max()), (int(df["year"].min()), int(df["year"].max())))
 
@@ -40,7 +41,8 @@ def render(df: pd.DataFrame) -> None:
     left, right = st.columns([1.05, .95])
     with left:
         crop_summary = filtered.groupby("crop", observed=True).agg(average_yield=(TARGET, "mean"), records=(TARGET, "size")).reset_index().sort_values("average_yield")
-        fig = px.bar(crop_summary, x="average_yield", y="crop", orientation="h", color="records", color_continuous_scale=["#eaf4dd", "#1f7a4d"], title="Average yield by crop", labels={"average_yield": "Yield (t/ha)", "crop": "Crop"})
+        crop_summary["crop_name"] = crop_summary["crop"].map(crop_display_name)
+        fig = px.bar(crop_summary, x="average_yield", y="crop_name", orientation="h", color="records", color_continuous_scale=["#eaf4dd", "#1f7a4d"], title="Average yield by crop", labels={"average_yield": "Yield (t/ha)", "crop_name": "Crop · फसल"})
         st.plotly_chart(style_figure(fig), use_container_width=True)
     with right:
         yearly = filtered.groupby("year", as_index=False)[TARGET].mean()
@@ -50,7 +52,10 @@ def render(df: pd.DataFrame) -> None:
 
     tabs = st.tabs(["Records", "Summary statistics", "Data dictionary"])
     with tabs[0]:
-        st.dataframe(filtered, use_container_width=True, height=440, hide_index=True)
+        display = filtered.copy()
+        display.insert(display.columns.get_loc("crop") + 1, "crop_name_bilingual", display["crop"].map(crop_display_name))
+        display.insert(display.columns.get_loc("soil_type") + 1, "soil_name_bilingual", display["soil_type"].map(soil_display_name))
+        st.dataframe(display, use_container_width=True, height=440, hide_index=True)
         st.download_button("Download filtered CSV", data=filtered.to_csv(index=False).encode("utf-8"), file_name="filtered_crop_yield_data.csv", mime="text/csv", type="primary")
     with tabs[1]:
         st.dataframe(filtered.describe(include="all").transpose().round(3), use_container_width=True)

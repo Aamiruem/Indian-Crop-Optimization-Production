@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.advisory import current_indian_season, recommend_crops
-from src.india_reference import STATE_PROFILES
+from src.india_reference import STATE_PROFILES, crop_display_name
 from src.ui import section
 from src.visuals import style_figure
 from src.weather_service import fetch_weather, reference_weather, weather_label, weather_risks
@@ -95,10 +95,11 @@ def render(states: pd.DataFrame) -> None:
             top_n=7,
         )
         st.markdown(f"#### Weather-aware {season} crop shortlist")
-        st.dataframe(suggestions[["crop", "crop_group", "suitability_score", "water_need", "optimum_temperature_c", "why"]], hide_index=True, use_container_width=True)
+        suggestions["crop_name_bilingual"] = suggestions["crop"].map(crop_display_name)
+        st.dataframe(suggestions[["crop_name_bilingual", "crop_group", "suitability_score", "water_need", "optimum_temperature_c", "why"]], hide_index=True, use_container_width=True)
         st.caption("Suitability combines representative state crop coverage, season, soil, water need, and the current/reference temperature. It is a planning aid, not a prescription.")
 
     st.markdown("#### Nationwide climate baseline")
-    baseline = states[["state", "administrative_type", "agro_climate_zone", "reference_annual_rainfall_mm", "reference_mean_temperature_c", "dominant_soils", "major_crops"]].copy()
+    baseline = states[["state", "administrative_type", "agro_climate_zone", "reference_annual_rainfall_mm", "reference_mean_temperature_c", "dominant_soils_bilingual", "major_crops_bilingual"]].copy()
     st.dataframe(baseline, hide_index=True, use_container_width=True, height=420)
     st.caption("Live forecast data uses Open-Meteo when requested; reference climate values are bundled academic profiles for offline use.")

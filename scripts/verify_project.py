@@ -49,6 +49,8 @@ def main() -> None:
     metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
     states = pd.read_csv(INDIA_STATES_PATH)
     crops = pd.read_csv(CROP_CATALOG_PATH)
+    soils = pd.read_csv(SOIL_CATALOG_PATH)
+    crop_images = list((ROOT / "assets" / "images" / "crops").glob("*.webp"))
     model = joblib.load(MODEL_PATH)
     predictions = model.predict(data[MODEL_INPUT_FEATURES].head(12))
 
@@ -64,6 +66,9 @@ def main() -> None:
         "state_data_coverage_complete": data["state"].nunique() == 36,
         "crop_catalog_broad": crops["crop"].nunique() >= 40,
         "crop_model_coverage_broad": data["crop"].nunique() >= 40,
+        "crop_names_bilingual": crops["crop_hindi"].notna().all(),
+        "soil_names_bilingual": soils["soil_type_hindi"].notna().all(),
+        "crop_image_catalog_complete": len(crop_images) == crops["crop"].nunique() == 45,
     }
     for name, passed in checks.items():
         print(f"{'PASS' if passed else 'FAIL'}  {name}")

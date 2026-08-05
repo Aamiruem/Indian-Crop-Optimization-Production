@@ -12,7 +12,8 @@ from src.data_pipeline import clean_crop_data
 from src.features import AgriculturalFeatureEngineer
 from src.rotation import recommend_rotation
 from src.weather_service import reference_weather, weather_label, weather_risks
-from src.india_reference import STATE_PROFILES
+from src.india_reference import CROP_HINDI_NAMES, SOIL_HINDI_NAMES, STATE_PROFILES, crop_image_slug
+from src.config import ROOT_DIR
 
 
 def test_cleaning_produces_complete_model_frame():
@@ -63,6 +64,18 @@ def test_nationwide_reference_and_model_coverage():
     assert crops["crop"].nunique() >= 40
     assert data["crop"].nunique() >= 40
     assert soils["soil_type"].nunique() >= 10
+    assert crops["crop_hindi"].notna().all()
+    assert soils["soil_type_hindi"].notna().all()
+
+
+def test_bilingual_labels_and_crop_images_are_complete():
+    assert len(CROP_HINDI_NAMES) == 45
+    assert len(SOIL_HINDI_NAMES) == 11
+    missing_images = [
+        crop for crop in CROP_HINDI_NAMES
+        if not (ROOT_DIR / "assets" / "images" / "crops" / f"{crop_image_slug(crop)}.webp").exists()
+    ]
+    assert missing_images == []
 
 
 def test_seasonal_and_weather_advisory_are_explainable():

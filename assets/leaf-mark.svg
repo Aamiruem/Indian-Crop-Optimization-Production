@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="logoTitle">
-  <title id="logoTitle">Bharat Crop Intelligence agriculture logo</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b3c27"/><stop offset="1" stop-color="#116a45"/></linearGradient>
-    <linearGradient id="field" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#8fca3c"/><stop offset="1" stop-color="#d1ea67"/></linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="30" fill="url(#bg)"/>
-  <circle cx="91" cy="34" r="13" fill="#f6c856"/>
-  <path d="M12 92c22-16 42-19 61-13 17 5 30 3 43-4v41H12Z" fill="#21865a"/>
-  <path d="M14 107c25-19 49-24 72-15 11 4 21 4 30 1v23H14Z" fill="url(#field)"/>
-  <path d="M62 92V46" fill="none" stroke="#f3ffe8" stroke-width="5" stroke-linecap="round"/>
-  <path d="M61 57c-13-1-22-8-26-20 13-1 23 5 27 16M63 68c14-2 23-10 26-22-14 0-23 6-27 18M62 79c-11-1-18-6-22-15 11-1 19 4 22 12" fill="#c8e958" stroke="#f3ffe8" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M27 113c16-12 30-18 43-18M55 116c13-10 25-15 38-17" fill="none" stroke="#f3ffe8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#a7d948"/><stop offset="1" stop-color="#2fa66a"/></linearGradient></defs>
+  <rect width="128" height="128" rx="30" fill="#0f2e20"/>
+  <path d="M96 24C61 27 33 43 29 70c-3 20 12 33 29 32 30-2 42-37 38-78Z" fill="url(#g)"/>
+  <path d="M29 102c14-28 34-42 59-58" fill="none" stroke="#f4ffe5" stroke-width="7" stroke-linecap="round"/>
+  <path d="M52 77c2-8 1-16-2-24M68 64c8 0 15 2 21 6" fill="none" stroke="#f4ffe5" stroke-width="4" stroke-linecap="round" opacity=".8"/>
 </svg>

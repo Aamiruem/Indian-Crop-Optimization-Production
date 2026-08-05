@@ -5,6 +5,7 @@ import plotly.express as px
 import streamlit as st
 
 from src.config import TARGET
+from src.india_reference import crop_display_name
 from src.ui import section
 from src.visuals import PALETTE, style_figure
 
@@ -33,8 +34,8 @@ def render(data: pd.DataFrame, states: pd.DataFrame, crops: pd.DataFrame, soils:
             hover_data={
                 "administrative_type": True,
                 "capital": True,
-                "dominant_soils": True,
-                "major_crops": True,
+                "dominant_soils_bilingual": True,
+                "major_crops_bilingual": True,
                 "latitude": False,
                 "longitude": False,
                 "reference_annual_rainfall_mm": ":,.0f",
@@ -66,8 +67,8 @@ def render(data: pd.DataFrame, states: pd.DataFrame, crops: pd.DataFrame, soils:
                 <div><span>Annual rainfall</span><strong>{profile['reference_annual_rainfall_mm']:,.0f} mm</strong></div>
                 <div><span>Mean temperature</span><strong>{profile['reference_mean_temperature_c']:.1f} °C</strong></div>
               </div>
-              <p><b>Dominant soils</b><br>{profile['dominant_soils'].replace(' | ', ' · ')}</p>
-              <p><b>Representative crops</b><br>{profile['major_crops'].replace(' | ', ' · ')}</p>
+              <p><b>Dominant soils · प्रमुख मिट्टी</b><br>{profile['dominant_soils_bilingual'].replace(' | ', '<br>')}</p>
+              <p><b>Representative crops · प्रमुख फसलें</b><br>{profile['major_crops_bilingual'].replace(' | ', '<br>')}</p>
             </div>
             """,
             unsafe_allow_html=True,
@@ -75,7 +76,8 @@ def render(data: pd.DataFrame, states: pd.DataFrame, crops: pd.DataFrame, soils:
         focus = data[data["state"].eq(state)]
         if not focus.empty:
             crop_yield = focus.groupby("crop", observed=True)[TARGET].mean().nlargest(8).sort_values().reset_index()
-            fig = px.bar(crop_yield, x=TARGET, y="crop", orientation="h", color=TARGET, color_continuous_scale=["#dff3d8", "#1f7a4d"], title="Modelled average yield", labels={TARGET: "Yield (t/ha)", "crop": "Crop"})
+            crop_yield["crop_name"] = crop_yield["crop"].map(crop_display_name)
+            fig = px.bar(crop_yield, x=TARGET, y="crop_name", orientation="h", color=TARGET, color_continuous_scale=["#dff3d8", "#1f7a4d"], title="Modelled average yield", labels={TARGET: "Yield (t/ha)", "crop_name": "Crop · फसल"})
             st.plotly_chart(style_figure(fig, 330), use_container_width=True)
 
     st.markdown("#### Compare all regions")
@@ -90,7 +92,7 @@ def render(data: pd.DataFrame, states: pd.DataFrame, crops: pd.DataFrame, soils:
         searchable = view.astype(str).agg(" ".join, axis=1).str.lower()
         view = view[searchable.str.contains(search.lower(), regex=False)]
     st.dataframe(
-        view[["state", "administrative_type", "capital", "agro_climate_zone", "dominant_soils", "major_crops", "reference_annual_rainfall_mm", "reference_mean_temperature_c"]],
+        view[["state", "administrative_type", "capital", "agro_climate_zone", "dominant_soils_bilingual", "major_crops_bilingual", "reference_annual_rainfall_mm", "reference_mean_temperature_c"]],
         use_container_width=True,
         hide_index=True,
         height=450,

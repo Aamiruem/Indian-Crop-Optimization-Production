@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.config import MODEL_INPUT_FEATURES, TARGET
+from src.india_reference import crop_display_name, soil_display_name
 from src.predict import predict_batch, predict_yield
 from src.ui import section
 from src.visuals import gauge, style_figure
@@ -20,10 +21,10 @@ def _defaults(df: pd.DataFrame, crop: str) -> dict[str, float]:
 
 def _record_from_inputs(df: pd.DataFrame) -> dict[str, object] | None:
     a, b, c, d = st.columns(4)
-    crop = a.selectbox("Crop", sorted(df["crop"].unique()))
+    crop = a.selectbox("Crop · फसल", sorted(df["crop"].unique()), format_func=crop_display_name)
     season = b.selectbox("Season", sorted(df["season"].unique()))
     state = c.selectbox("State", sorted(df["state"].unique()))
-    soil_type = d.selectbox("Soil type", sorted(df["soil_type"].unique()))
+    soil_type = d.selectbox("Soil type · मिट्टी प्रकार", sorted(df["soil_type"].unique()), format_func=soil_display_name)
     defaults = _defaults(df, crop)
 
     with st.form("yield_prediction_form"):
@@ -85,7 +86,7 @@ def render(df: pd.DataFrame, model, metadata: dict[str, object]) -> None:
             g1, g2 = st.columns([.9, 1.1])
             with g1:
                 maximum = max(float(crop_stats.quantile(.99)) * 1.25, prediction * 1.35, 1.0)
-                st.plotly_chart(gauge(prediction, 0, maximum, f"Predicted {record['crop']} yield"), use_container_width=True)
+                st.plotly_chart(gauge(prediction, 0, maximum, f"Predicted {crop_display_name(str(record['crop']))} yield"), use_container_width=True)
             with g2:
                 st.markdown(f"""
                 <div class="result-box">
@@ -98,7 +99,7 @@ def render(df: pd.DataFrame, model, metadata: dict[str, object]) -> None:
                 """, unsafe_allow_html=True)
             median = float(crop_stats.median())
             comparison = (prediction / median - 1) * 100 if median else 0
-            st.info(f"This estimate is {abs(comparison):.1f}% {'above' if comparison >= 0 else 'below'} the validated dataset median for {record['crop']} ({median:.2f} t/ha).")
+            st.info(f"This estimate is {abs(comparison):.1f}% {'above' if comparison >= 0 else 'below'} the validated dataset median for {crop_display_name(str(record['crop']))} ({median:.2f} t/ha).")
 
             scenarios = []
             for label, rain_multiplier, irrigation_change, nutrient_change in [

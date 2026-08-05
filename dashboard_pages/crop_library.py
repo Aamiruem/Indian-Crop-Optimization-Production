@@ -89,3 +89,4 @@ def render(crops: pd.DataFrame, soils: pd.DataFrame) -> None:
     st.caption(
         "Images are educational visual references generated for this academic system. Crop selection still requires local agronomic validation · चित्र शैक्षणिक पहचान के लिए हैं; स्थानीय कृषि सलाह आवश्यक है।"
     )
+

@@ -32,9 +32,10 @@ def render(df: pd.DataFrame, comparison: pd.DataFrame, metadata: dict[str, objec
     with cols[3]:
         card("↗", "Evidence", "MAE, RMSE, R², MAPE, generalization gap, permutation importance, residuals, and actual-versus-predicted plots.", "Trust")
 
-    section("Intelligence suite", "One dashboard, four connected decisions", "Move from national context to weather, crop selection, and model-backed yield estimation without leaving the project.")
-    suite = st.columns(4)
+    section("Intelligence suite", "One dashboard, five connected decisions", "Recognize crops visually, compare national context, use weather and seasonal guidance, then estimate yield without leaving the project.")
+    suite = st.columns(5)
     items = [
+        ("🖼️", "Crop Image Library", "Identify all 45 crops with optimized visuals, Hindi–English names, season, soil, water, temperature, and rainfall guidance."),
         ("🇮🇳", "India Crop Atlas", "Compare all states and UTs by representative crops, soil systems, climate zones, rainfall, and modelled yield."),
         ("🌦️", "Weather Intelligence", "Load current conditions and a seven-day outlook, then review threshold-based farm risk signals."),
         ("🌱", "Seasonal Advisor", "Rank crops by state, season, soil, water, temperature, and rainfall using transparent scores."),
