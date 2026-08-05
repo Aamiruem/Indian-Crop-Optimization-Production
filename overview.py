@@ -1,0 +1,12 @@
+soil_type,soil_type_hindi,soil_name_bilingual,texture,strength,focus
+Alluvial,जलोढ़ मिट्टी,Alluvial · जलोढ़ मिट्टी,Silt to loam,Fertile and versatile,"Rice, wheat, sugarcane, vegetables"
+Black,काली मिट्टी,Black · काली मिट्टी,Clay-rich,High moisture retention,"Cotton, soybean, sorghum, pulses"
+Red,लाल मिट्टी,Red · लाल मिट्टी,Sandy to loamy,Well drained,"Millets, groundnut, pulses, horticulture"
+Laterite,लैटेराइट मिट्टी,Laterite · लैटेराइट मिट्टी,Porous and acidic,Suited to high-rainfall crops with management,"Tea, coffee, rubber, cashew"
+Sandy,रेतीली मिट्टी,Sandy · रेतीली मिट्टी,Coarse and free draining,Easy root growth,"Groundnut, watermelon, millet, coconut"
+Loamy,दोमट मिट्टी,Loamy · दोमट मिट्टी,Balanced sand-silt-clay,Balanced drainage and nutrients,"Maize, vegetables, pulses, fruit"
+Clay,चिकनी मिट्टी,Clay · चिकनी मिट्टी,Fine and dense,Strong water retention,"Rice, jute, selected cereals"
+Mountain,पर्वतीय मिट्टी,Mountain · पर्वतीय मिट्टी,Shallow to forest loam,Cool-climate potential,"Apple, tea, barley, potato, spices"
+Desert,मरुस्थलीय मिट्टी,Desert · मरुस्थलीय मिट्टी,Arid and sandy,Drought-tolerant systems,"Pearl millet, barley, mustard, pulses"
+Saline,लवणीय मिट्टी,Saline · लवणीय मिट्टी,Salt affected,Requires reclamation and tolerant varieties,"Selected barley, mustard, cotton"
+Peaty,पीटयुक्त मिट्टी,Peaty · पीटयुक्त मिट्टी,Organic and moisture rich,High organic matter,"Rice, coconut, selected vegetables"
