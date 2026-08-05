@@ -117,6 +117,86 @@ SOIL_PROFILES: dict[str, dict[str, str]] = {
 }
 
 
+CROP_HINDI_NAMES: dict[str, str] = {
+    "Rice": "धान",
+    "Wheat": "गेहूँ",
+    "Maize": "मक्का",
+    "Barley": "जौ",
+    "Pearl Millet": "बाजरा",
+    "Finger Millet": "रागी / मंडुआ",
+    "Sorghum": "ज्वार",
+    "Chickpea": "चना",
+    "Lentil": "मसूर",
+    "Pigeon Pea": "अरहर / तूर",
+    "Black Gram": "उड़द",
+    "Green Gram": "मूंग",
+    "Mustard": "सरसों",
+    "Groundnut": "मूंगफली",
+    "Soybean": "सोयाबीन",
+    "Sunflower": "सूरजमुखी",
+    "Sesame": "तिल",
+    "Sugarcane": "गन्ना",
+    "Cotton": "कपास",
+    "Jute": "जूट / पटसन",
+    "Tobacco": "तंबाकू",
+    "Tea": "चाय",
+    "Coffee": "कॉफी",
+    "Rubber": "रबर",
+    "Coconut": "नारियल",
+    "Arecanut": "सुपारी",
+    "Black Pepper": "काली मिर्च",
+    "Cardamom": "इलायची",
+    "Saffron": "केसर",
+    "Chilli": "मिर्च",
+    "Turmeric": "हल्दी",
+    "Ginger": "अदरक",
+    "Potato": "आलू",
+    "Tomato": "टमाटर",
+    "Onion": "प्याज",
+    "Peas": "मटर",
+    "Cucumber": "खीरा",
+    "Watermelon": "तरबूज",
+    "Banana": "केला",
+    "Mango": "आम",
+    "Apple": "सेब",
+    "Orange": "संतरा",
+    "Pineapple": "अनानास",
+    "Cashew": "काजू",
+    "Tapioca": "कसावा / टैपिओका",
+}
+
+
+SOIL_HINDI_NAMES: dict[str, str] = {
+    "Alluvial": "जलोढ़ मिट्टी",
+    "Black": "काली मिट्टी",
+    "Red": "लाल मिट्टी",
+    "Laterite": "लैटेराइट मिट्टी",
+    "Sandy": "रेतीली मिट्टी",
+    "Loamy": "दोमट मिट्टी",
+    "Clay": "चिकनी मिट्टी",
+    "Mountain": "पर्वतीय मिट्टी",
+    "Desert": "मरुस्थलीय मिट्टी",
+    "Saline": "लवणीय मिट्टी",
+    "Peaty": "पीटयुक्त मिट्टी",
+}
+
+
+def crop_display_name(crop: str) -> str:
+    """Return a consistent English–Hindi crop label for selectors and cards."""
+    hindi = CROP_HINDI_NAMES.get(crop, "")
+    return f"{crop} · {hindi}" if hindi else crop
+
+
+def soil_display_name(soil: str) -> str:
+    """Return a consistent English–Hindi soil label for selectors and cards."""
+    hindi = SOIL_HINDI_NAMES.get(soil, "")
+    return f"{soil} · {hindi}" if hindi else soil
+
+
+def crop_image_slug(crop: str) -> str:
+    return crop.lower().replace(" ", "-")
+
+
 def state_catalog_dataframe() -> pd.DataFrame:
     rows = []
     for state, profile in STATE_PROFILES.items():
@@ -129,7 +209,9 @@ def state_catalog_dataframe() -> pd.DataFrame:
             "agro_climate_zone": profile["zone"],
             "representative_districts": " | ".join(profile["districts"]),
             "dominant_soils": " | ".join(profile["soils"]),
+            "dominant_soils_bilingual": " | ".join(soil_display_name(soil) for soil in profile["soils"]),
             "major_crops": " | ".join(profile["crops"]),
+            "major_crops_bilingual": " | ".join(crop_display_name(crop) for crop in profile["crops"]),
             "reference_annual_rainfall_mm": profile["rainfall"],
             "reference_mean_temperature_c": profile["temperature"],
         })
@@ -141,6 +223,8 @@ def crop_catalog_dataframe() -> pd.DataFrame:
     for crop, profile in CROP_PROFILES.items():
         rows.append({
             "crop": crop,
+            "crop_hindi": CROP_HINDI_NAMES[crop],
+            "crop_name_bilingual": crop_display_name(crop),
             "crop_group": profile["group"],
             "typical_seasons": " | ".join(profile["seasons"]),
             "suitable_soils": " | ".join(profile["soils"]),
@@ -148,9 +232,20 @@ def crop_catalog_dataframe() -> pd.DataFrame:
             "optimum_rainfall_mm": profile["rain_opt"],
             "optimum_temperature_c": profile["temp_opt"],
             "water_need": profile["water_need"],
+            "image_file": f"assets/images/crops/{crop_image_slug(crop)}.webp",
         })
     return pd.DataFrame(rows).sort_values(["crop_group", "crop"]).reset_index(drop=True)
 
 
 def soil_catalog_dataframe() -> pd.DataFrame:
-    return pd.DataFrame([{"soil_type": soil, **profile} for soil, profile in SOIL_PROFILES.items()])
+    return pd.DataFrame(
+        [
+            {
+                "soil_type": soil,
+                "soil_type_hindi": SOIL_HINDI_NAMES[soil],
+                "soil_name_bilingual": soil_display_name(soil),
+                **profile,
+            }
+            for soil, profile in SOIL_PROFILES.items()
+        ]
+    )

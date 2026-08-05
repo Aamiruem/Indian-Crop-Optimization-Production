@@ -28,7 +28,7 @@ See `src/features.py` for engineered variables and `src/data_pipeline.py` for va
 
 ## Reference tables
 
-- `india_states_and_uts.csv`: state/UT, capital, coordinates, agro-climate zone, representative districts, soils, crops, rainfall, and temperature.
-- `india_crop_catalog.csv`: crop group, season, soil, reference yield, optimum rainfall/temperature, and water need.
-- `india_soil_guide.csv`: texture, strength, and focus-crop guidance for 11 soil systems.
+- `india_states_and_uts.csv`: state/UT, capital, coordinates, agro-climate zone, representative districts, English and Hindi crop/soil labels, rainfall, and temperature.
+- `india_crop_catalog.csv`: English crop name, Hindi crop name, bilingual label, image path, crop group, season, soil, reference yield, optimum rainfall/temperature, and water need.
+- `india_soil_guide.csv`: English soil type, Hindi soil name, bilingual label, texture, strength, and focus-crop guidance for 11 soil systems.
 - `crop_rotation_guide.csv`: transparent rotation rules and compatibility scores.

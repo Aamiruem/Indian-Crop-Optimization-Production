@@ -3,11 +3,24 @@ from __future__ import annotations
 import json
 import os
 
-import joblib
-import pandas as pd
 import streamlit as st
 
+try:
+    import joblib
+except ModuleNotFoundError:
+    st.set_page_config(page_title="Crop Yield Intelligence · Dependency setup", page_icon="🌱", layout="wide")
+    st.error("Deployment dependency missing: joblib is not installed.")
+    st.markdown(
+        "Place **requirements.txt in the same GitHub directory as app.py**, commit it, "
+        "then reboot the Streamlit Cloud app so dependencies are installed."
+    )
+    st.code("joblib==1.5.3\nscikit-learn==1.8.0", language="text")
+    st.stop()
+
+import pandas as pd
+
 from dashboard_pages import (
+    crop_library,
     data_explorer,
     documentation,
     eda,
@@ -34,7 +47,7 @@ from src.config import (
 )
 from src.data_generation import write_demo_data
 from src.modeling import train_and_save
-from src.ui import footer, inject_styles, sidebar_brand, topbar
+from src.ui import footer, inject_styles, navigate_to, sidebar_brand, topbar
 
 
 st.set_page_config(
@@ -86,11 +99,9 @@ with st.spinner("Preparing the agricultural intelligence workspace…"):
     ensure_artifacts()
     raw_df, clean_df, comparison_df, predictions_df, importance_df, metadata, states_df, crops_df, soils_df = load_data()
 
-inject_styles()
-topbar(metadata)
-sidebar_brand()
 navigation_options = [
     "Overview",
+    "Crop Image Library",
     "India Crop Atlas",
     "Weather Intelligence",
     "Seasonal Advisor",
@@ -105,8 +116,13 @@ navigation_options = [
 initial_page = os.getenv("CROP_DASHBOARD_PAGE", "Overview")
 if "active_page" not in st.session_state or st.session_state["active_page"] not in navigation_options:
     st.session_state["active_page"] = initial_page if initial_page in navigation_options else "Overview"
+
+inject_styles()
+topbar(metadata, st.session_state["active_page"])
+sidebar_brand()
 navigation_labels = {
     "Overview": "⌂  Overview",
+    "Crop Image Library": "▧  Crop Images · फसल चित्र",
     "India Crop Atlas": "◉  India Crop Atlas",
     "Weather Intelligence": "☁  Weather Intelligence",
     "Seasonal Advisor": "✦  Seasonal Advisor",
@@ -120,13 +136,14 @@ navigation_labels = {
 }
 st.sidebar.caption("PROJECT NAVIGATION")
 for page in navigation_options:
-    if st.sidebar.button(
+    st.sidebar.button(
         navigation_labels[page],
         key=f"side_{page}",
         type="primary" if st.session_state["active_page"] == page else "secondary",
         use_container_width=True,
-    ):
-        st.session_state["active_page"] = page
+        on_click=navigate_to,
+        args=(page,),
+    )
 navigation = st.session_state["active_page"]
 st.sidebar.markdown("---")
 st.sidebar.caption("MODEL STATUS")
@@ -137,6 +154,8 @@ st.sidebar.caption(f"NATIONAL COVERAGE\n\n{states_df['state'].nunique()} regions
 
 if navigation == "Overview":
     overview.render(clean_df, comparison_df, metadata)
+elif navigation == "Crop Image Library":
+    crop_library.render(crops_df, soils_df)
 elif navigation == "India Crop Atlas":
     india_atlas.render(clean_df, states_df, crops_df, soils_df)
 elif navigation == "Weather Intelligence":

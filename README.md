@@ -4,21 +4,22 @@
 > B.Tech CSE (Artificial Intelligence & Machine Learning), University of Engineering and Management, Jaipur  
 > Status: **Completed academic project**
 
-An end-to-end machine-learning and Streamlit decision-support system covering all **28 Indian states and 8 union territories**, **45 crop profiles**, **11 soil systems**, and **five season types**. It combines reproducible national synthetic data, quality engineering, exploratory analysis, leakage-safe feature engineering, regression-model comparison, evaluation diagnostics, optional live weather, seasonal crop/soil ranking, interactive prediction, batch scoring, scenario analysis, and crop-rotation assistance.
+An end-to-end machine-learning and Streamlit decision-support system covering all **28 Indian states and 8 union territories**, **45 crop profiles with images and Hindi–English names**, **11 bilingual soil systems**, and **five season types**. It combines reproducible national synthetic data, quality engineering, exploratory analysis, leakage-safe feature engineering, regression-model comparison, evaluation diagnostics, optional live weather, seasonal crop/soil ranking, interactive prediction, batch scoring, scenario analysis, and crop-rotation assistance.
 
 ## Dashboard modules
 
 1. **Executive Overview** — nationwide KPIs, project workflow, intelligence suite, model evidence, and seasonal crop gallery.
-2. **India Crop Atlas** — all-state/UT map, agro-climate zones, representative crops, soils, rainfall, temperature, and modelled yield.
-3. **Weather Intelligence** — offline climate baseline, optional current conditions, seven-day forecast, WMO weather labels, field-risk alerts, and weather-aware crop shortlist.
-4. **Seasonal Advisor** — transparent crop ranking by state, season, soil, water, temperature, and rainfall with downloadable results.
-5. **Data Explorer** — filters, records, summary statistics, data dictionary, and CSV export.
-6. **EDA & Insights** — crop, season, climate, soil, year, and correlation visualizations.
-7. **Transformation Lab** — raw-versus-clean data quality, validation actions, and engineered features.
-8. **Model Performance** — MAE, RMSE, R², MAPE, generalization gap, residuals, actual-versus-predicted plots, and permutation importance.
-9. **Yield Predictor** — single-farm prediction, approximate error band, estimated production, what-if scenarios, and batch scoring.
-10. **Rotation Planner** — transparent soil- and season-assisted rotation recommendations.
-11. **Project Hub** — designed case study, architecture, technology, run/deploy instructions, and author profile.
+2. **Crop Image Library** — 45 optimized crop visuals with English–Hindi names, crop groups, seasons, soil suitability, water need, temperature, rainfall, search, and filters.
+3. **India Crop Atlas** — all-state/UT map, bilingual representative crops and soils, rainfall, temperature, and modelled yield.
+4. **Weather Intelligence** — offline climate baseline, optional current conditions, seven-day forecast, WMO weather labels, field-risk alerts, and bilingual crop shortlist.
+5. **Seasonal Advisor** — transparent crop ranking by state, season, bilingual soil, water, temperature, and rainfall with downloadable results.
+6. **Data Explorer** — filters, bilingual crop/soil labels, records, summary statistics, data dictionary, and CSV export.
+7. **EDA & Insights** — bilingual crop/soil charts covering season, climate, year, and correlation visualizations.
+8. **Transformation Lab** — raw-versus-clean data quality, validation actions, and engineered features.
+9. **Model Performance** — MAE, RMSE, R², MAPE, generalization gap, residuals, actual-versus-predicted plots, and permutation importance.
+10. **Yield Predictor** — bilingual selectors, single-farm prediction, approximate error band, estimated production, what-if scenarios, and batch scoring.
+11. **Rotation Planner** — transparent bilingual crop and soil rotation recommendations.
+12. **Project Hub** — designed case study, architecture, technology, run/deploy instructions, and author profile.
 
 ## Problem and solution
 
@@ -126,12 +127,14 @@ crop-yield-prediction-system/
 │   ├── leaf-mark.svg
 │   ├── styles.css
 │   └── images/
+│       ├── crops/                 # 45 optimized crop thumbnails
 │       ├── india-agriculture-hero.png
 │       ├── kharif-season.png
 │       ├── rabi-season.png
 │       └── zaid-horticulture.png
 ├── dashboard_pages/
 │   ├── overview.py
+│   ├── crop_library.py
 │   ├── india_atlas.py
 │   ├── weather_intelligence.py
 │   ├── seasonal_advisor.py
@@ -269,12 +272,14 @@ pytest -q
 ## Deploy on Streamlit Community Cloud
 
 1. Push the full folder to a GitHub repository.
-2. Sign in to Streamlit Community Cloud and create a new app.
-3. Select the repository and branch.
-4. Set the main file path to `app.py`.
-5. Deploy.
+2. Keep `app.py` and `requirements.txt` together at the repository root. Do not upload only `app.py`.
+3. Sign in to Streamlit Community Cloud and create a new app.
+4. Select the repository and branch.
+5. Set the main file path to `app.py` and use Python 3.12.
+6. Deploy. If dependencies were just corrected, reboot the app once to rebuild its environment.
 
 The generated data and model artifacts are included, while `app.py` can also rebuild missing artifacts on first start.
+See `STREAMLIT_CLOUD_DEPLOY.md` for the exact repository layout and the `joblib` troubleshooting checklist.
 
 ## Deploy on Render
 

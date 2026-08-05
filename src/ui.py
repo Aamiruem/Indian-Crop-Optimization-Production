@@ -10,36 +10,54 @@ def inject_styles() -> None:
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
-def topbar(metadata: dict[str, object] | None = None) -> None:
+def navigate_to(page: str) -> None:
+    """Update navigation before Streamlit reruns, preventing delayed/double clicks."""
+    st.session_state["active_page"] = page
+
+
+def topbar(metadata: dict[str, object] | None = None, current_page: str = "Overview") -> None:
     model = str(metadata.get("best_model", "ML pipeline")) if metadata else "ML pipeline"
     st.markdown(
         f"""
         <div class="topbar">
-          <div><span class="status-dot"></span><span class="topbar-name">Aamir Husain Azad</span><span class="topbar-role">AI/ML Engineer</span></div>
+          <div class="topbar-owner">
+            <span class="status-dot"></span>
+            <span><b class="topbar-name">Aamir Husain Azad</b><small>AI/ML Engineer · Project Author</small></span>
+          </div>
           <div class="topbar-intelligence"><span>🇮🇳 36 regions</span><span>🌾 45 crops</span><span>🌦 Live weather</span><span>🧠 {model}</span></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown('<div class="quick-nav-label">QUICK INTELLIGENCE</div>', unsafe_allow_html=True)
-    columns = st.columns(5)
+    st.markdown(
+        f'<div class="quick-nav-label"><span>QUICK INTELLIGENCE · त्वरित नेविगेशन</span><b>{current_page}</b></div>',
+        unsafe_allow_html=True,
+    )
+    columns = st.columns(6)
     actions = [
         ("⌂ Overview", "Overview"),
+        ("▧ Crop Images", "Crop Image Library"),
         ("◉ India Atlas", "India Crop Atlas"),
         ("☁ Weather", "Weather Intelligence"),
-        ("✦ Seasonal Advisor", "Seasonal Advisor"),
+        ("✦ Advisor", "Seasonal Advisor"),
         ("◎ Project Hub", "Project Hub"),
     ]
     for column, (label, page) in zip(columns, actions):
-        if column.button(label, key=f"quick_{page}", use_container_width=True):
-            st.session_state["active_page"] = page
+        column.button(
+            label,
+            key=f"quick_{page}",
+            use_container_width=True,
+            type="primary" if current_page == page else "secondary",
+            on_click=navigate_to,
+            args=(page,),
+        )
 
 
 def hero() -> None:
     image_path = ROOT_DIR / "assets" / "images" / "india-agriculture-hero.png"
     chips = "".join(
         f'<span class="chip">{item}</span>'
-        for item in ["All India", "45 crops", "11 soil types", "Live weather", "Ensemble ML", "Seasonal AI", "Streamlit"]
+        for item in ["All India", "45 crop images", "English + हिंदी", "11 soil types", "Live weather", "Ensemble ML", "Seasonal AI", "Streamlit"]
     )
     left, right = st.columns([1.05, .95], gap="large")
     with left:
@@ -90,4 +108,5 @@ def sidebar_brand() -> None:
     st.sidebar.image(str(ROOT_DIR / "assets" / "leaf-mark.svg"), width=64)
     st.sidebar.markdown("### Bharat Crop Intelligence")
     st.sidebar.caption("Yield · weather · soil · season · nationwide insights")
+    st.sidebar.markdown('<div class="sidebar-author"><small>PROJECT AUTHOR</small><b>Aamir Husain Azad</b><span>AI/ML Engineer</span></div>', unsafe_allow_html=True)
     st.sidebar.markdown('<div class="sidebar-coverage"><b>INDIA COVERAGE</b><span>28 states · 8 UTs</span><span>45 crop profiles</span><span>11 soil systems</span></div>', unsafe_allow_html=True)
