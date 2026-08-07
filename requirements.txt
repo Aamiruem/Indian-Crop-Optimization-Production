@@ -1,7 +1,7 @@
-# Streamlit Community Cloud reads this file when it is committed beside app.py.
-streamlit==1.32.0
-joblib==1.3.2
-pandas==2.2.3
+# Streamlit Community Cloud / Python 3.14 compatible deployment dependencies.
+streamlit==1.61.1
+joblib==1.5.3
+pandas==2.3.3
 numpy==2.3.5
 scikit-learn==1.8.0
 plotly==6.2.0
